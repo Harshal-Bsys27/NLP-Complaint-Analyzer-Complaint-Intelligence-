@@ -1,82 +1,191 @@
-# Consumer Complaint Classification
+# Intelligent Customer Complaint Analyzer
 
-This project involves building and fine-tuning machine learning models to classify consumer complaints into specific product categories. This project was undertaken using various natural language processing (NLP) and machine learning techniques, ultimately achieving a classification accuracy of 83.49% after hyperparameter tuning.
+This project is an academic NLP mini-project for customer complaint analysis. It performs complaint classification, sentiment analysis, priority estimation, and department recommendation using classical NLP and machine learning techniques.
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Problem Statement
 
-## Project Overview
+Organizations receive large numbers of complaints through support forms, emails, reviews, and other channels. Manually reading every complaint is time consuming and inconsistent. This project helps automate the first stage of complaint handling by analyzing the complaint text and assigning useful labels.
 
-The purpose of this project is to classify consumer complaints into appropriate product categories using text classification models. By automating this task, customer support and management teams can gain insights into common complaints, prioritize issues, and streamline responses. The dataset used in this project is sourced from Consumer Financial Protection Bureau.
+## Motivation
 
-## Dataset Utilized
+A complaint often contains critical information about billing, account access, product issues, delivery problems, or technical failures. A good NLP system can quickly route these complaints to the right team and help support staff prioritize urgent matters.
 
-The dataset contains consumer complaint narratives and the respective product categories they relate to. Some examples of product categories include "Credit card," "Mortgage," "Debt collection," and "Student loan." Preprocessing steps were applied to ensure data consistency and balance.
+## Objectives
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- Classify customer complaints into relevant categories
+- Detect complaint sentiment
+- Estimate complaint urgency
+- Recommend the most appropriate department
+- Provide a lightweight user interface for demonstration
+- Keep the solution explainable for an academic viva
 
-## Key Achievements
+## Features
 
-- ### Text Preprocessing and Data Augmentation:
-  - Employed NLP techniques such as stopword removal, lemmatization, and synonym replacement to enrich and balance underrepresented classes.
-- ### Feature Extraction:
-  - Used TF-IDF vectorization to represent text as numerical data, considering both unigrams and bigrams, resulting in a comprehensive feature set.
-- ### Model Building and Evaluation:
-  - Multiple models were trained, including Support Vector Machine (SVM), Naive Bayes, Logistic Regression, Decision Trees, and K-Nearest Neighbors (KNN).
-  - The Support Vector Machine (SVM) model achieved the highest accuracy. 
-- ### Hyperparameter Tuning:
-  - Fine-tuned the SVM model with grid search, achieving 83.49% accuracy.
+- Text cleaning and normalization
+- Tokenization and lemmatization
+- Stop-word removal
+- TF-IDF vectorization with n-grams
+- Complaint category classification
+- Sentiment analysis using a lightweight explainable approach
+- Rule-based priority estimation
+- Department mapping based on category
+- Streamlit user interface
+- Evaluation metrics and simple analytics
 
-## Model Performance
+## NLP Techniques
 
-### Metrics :
-- Accuracy: 83.49
-- Macro Average:
-  - Precision: 0.83
-  - Recall: 0.83
-  - F1-score: 0.83
-- Individual category performance ranges from 0.76 to 0.94 F1-score.
+This project preserves academic NLP concepts, including:
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- text cleaning
+- tokenization
+- stop-word removal
+- lemmatization
+- normalization
+- TF-IDF
+- n-grams
+- text classification
+- sentiment analysis
+- evaluation using accuracy, precision, recall, F1-score, and confusion matrix
 
-## Key Components
+## System Architecture
 
-### Data Preprocessing
-- Text lowercasing
-- Punctuation Removal
-- Number removal
-- Stop words removal
-- Lemmatization
-- Confidential Information removal (x's removal)
+The final application follows a simple pipeline:
 
-### Data Balancing
+1. User enters complaint text
+2. Text is preprocessed
+3. Complaint category is predicted using TF-IDF + classifier
+4. Sentiment is estimated
+5. Priority is assigned using keyword-based urgency rules
+6. Department is recommended
+7. Results are displayed in the interface
 
-- Sample size: 20,000 per category
-- Undersampling for majority classes
-- Data Augmentation using synonym replacement for minority classes
+## Dataset
 
-### Feature Engineering
+The original project is based on consumer complaint data from the Consumer Financial Protection Bureau (CFPB). The notebook references complaint narratives and product categories used for training and evaluation.
 
-- TF-IDF Vectorization
-- Bigram features (ngram_range=(1,2))
-- Maximum 10,000 features
+The dataset is not stored in this repository by default and must be added locally to run actual model training.
 
-### Model Training
+## Methodology
 
-- Linear SVM with GridSearchCV
-- Hyperparameters tuned:
-  - C: [0.1, 1, 10]
-  - max_iter: [5000,10000]
-- Best Parameters: {'C':1, 'max_iter': 5000}
+- Load complaint narratives and labels
+- Clean complaint text
+- Transform text using TF-IDF
+- Split data into training and test sets
+- Train and compare selected models
+- Evaluate using standard metrics
+- Save the trained vectorizer and classifier
+- Load them in the Streamlit interface
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Model Comparison
+
+The original notebook compared multiple classical models, including:
+
+- Linear SVC
+- Logistic Regression
+- Naive Bayes
+- Decision Tree
+- KNN
+
+This final implementation keeps the classical ML approach and uses a Logistic Regression model for the main application because it is simple, explainable, and suitable for an academic project.
+
+## Results
+
+The project does not hard-code performance numbers. All metrics are generated from actual training when a dataset is available.
+
+The evaluation stage reports:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Classification report
+- Confusion matrix
+
+## Screenshots
+
+Add screenshots of the running Streamlit app after local execution.
+
+## Installation
+
+1. Clone the repository.
+2. Open the project folder in a terminal.
+3. Create and activate a virtual environment if needed.
+4. Install dependencies:
+
+   pip install -r requirements.txt
+
+5. If NLTK data is not present, the project will download it automatically when the code runs. You can also do this manually:
+
+   python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4')"
+
+## How to Train
+
+Run:
+
+python train_model.py
+
+This will:
+
+- load the dataset
+- clean complaint texts
+- train the model
+- evaluate performance
+- save the trained model and vectorizer
+
+## How to Run the Application
+
+Start the app with:
+
+streamlit run app.py
+
+Then open the local URL displayed in the terminal.
+
+## Project Structure
+
+NLP_Complaint_Analyzer/
+├── app.py
+├── train_model.py
+├── README.md
+├── PROJECT_EXPLANATION.md
+├── requirements.txt
+├── src/
+│   ├── __init__.py
+│   ├── classifier.py
+│   ├── department.py
+│   ├── preprocessing.py
+│   ├── priority.py
+│   └── sentiment.py
+├── data/
+│   ├── raw/
+│   └── processed/
+├── models/
+├── plots/
+├── notebooks/
+├── tests/
+├── LICENSE
+├── .gitignore
+└── ...
+
+## Limitations
+
+- The project is academic and not designed for production deployment.
+- Sentiment is handled using a lightweight keyword-based method.
+- Priority is a transparent rule-based layer rather than a validated scientific model.
+- The full dataset is not included in the repository by default.
+- Performance depends on dataset quality and label consistency.
+
+## Future Scope
+
+- Add a richer sentiment model with labeled data
+- Train a dedicated priority model on historical complaints
+- Improve department mapping logic
+- Expand analytics and model comparison charts
+- Add more robust documentation and project reporting
 
 ## References
 
-- Naik, P. K., Prashanth, T., Chandru, S., Jaganath, S., & Balan, S. (Year). *Complaint Classification Using Machine Learning & Deep Learning*.
+- Consumer Financial Protection Bureau complaint data
+- NLP and classical ML concepts from academic coursework
+- TF-IDF and text classification source materials
 
-This project builds on methodologies discussed in the above publication. The insights provided in their work contributed to my development and fine-tuning of the classification models used here.
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-## Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
+This project is an academic NLP mini-project and is intended for learning, explanation, and demonstration rather than production deployment.
