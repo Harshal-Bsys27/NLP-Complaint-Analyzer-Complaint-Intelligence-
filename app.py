@@ -19,6 +19,8 @@ from src.preprocessing import extract_keywords, preprocess_text
 from src.priority import estimate_priority, get_priority_indicators
 from src.sentiment import analyze_sentiment
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+
 st.set_page_config(
     page_title="Complaint Intelligence",
     page_icon="C",
@@ -150,7 +152,7 @@ def load_dashboard_data(data_path: str):
 
 @st.cache_data
 def load_evaluation_metrics():
-    metrics_path = Path("models/evaluation_metrics.json")
+    metrics_path = PROJECT_ROOT / "models" / "evaluation_metrics.json"
     if not metrics_path.exists():
         return None
     with metrics_path.open(encoding="utf-8") as metrics_file:
@@ -158,7 +160,7 @@ def load_evaluation_metrics():
 
 
 def show_dashboard():
-    data_path = Path("data/complaints.csv")
+    data_path = PROJECT_ROOT / "data" / "complaints.csv"
     using_demo = not data_path.exists()
     data = load_demo_dataset() if using_demo else load_dashboard_data(str(data_path))
 
@@ -171,7 +173,10 @@ def show_dashboard():
     selected_categories = st.multiselect("Filter by category", categories, default=categories)
     view = data[data["category"].isin(selected_categories)] if selected_categories else data.iloc[0:0]
     metrics = load_evaluation_metrics()
-    model_ready = (Path("models/complaint_classifier.joblib").exists() and Path("models/tfidf_vectorizer.joblib").exists())
+    model_ready = (
+        (PROJECT_ROOT / "models" / "complaint_classifier.joblib").exists()
+        and (PROJECT_ROOT / "models" / "tfidf_vectorizer.joblib").exists()
+    )
     status_label = "Trained model active" if model_ready else "Demo mode active"
     status_color = "#197d68" if model_ready else "#a56a00"
     st.markdown(f'<div class="status-strip"><span class="status-dot" style="background:{status_color}"></span><b>{status_label}</b><span>{"Metrics from the saved evaluation run" if metrics else "Train a model to populate evaluation metrics"}</span></div>', unsafe_allow_html=True)
@@ -242,16 +247,20 @@ def show_dashboard():
     plt.close(fig)
     st.markdown('</div>', unsafe_allow_html=True)
 
+    st.markdown('<div class="eyebrow" style="margin-top:2.2rem">Validation / 04</div>', unsafe_allow_html=True)
+    st.subheader("Model evaluation")
     if metrics:
-        st.subheader("Model evaluation")
         score_col1, score_col2, score_col3, score_col4 = st.columns(4)
         score_col1.metric("Accuracy", f"{metrics['accuracy'] * 100:.2f}%")
         score_col2.metric("Macro precision", f"{metrics['precision'] * 100:.2f}%")
         score_col3.metric("Macro recall", f"{metrics['recall'] * 100:.2f}%")
         score_col4.metric("Macro F1", f"{metrics['f1'] * 100:.2f}%")
+        st.markdown("**Confusion matrix**")
+        st.caption("Rows are actual categories. Columns are predicted categories.")
         matrix = pd.DataFrame(metrics["confusion_matrix"], index=metrics["labels"], columns=metrics["labels"])
-        st.caption("Confusion matrix: rows are actual categories and columns are predicted categories.")
         st.dataframe(matrix, use_container_width=True)
+    else:
+        st.warning("Evaluation results are not available yet. Run `python train_model.py` to generate them.")
 
     st.subheader("Complaint records")
     st.dataframe(view[["category", "sentiment", "priority", "complaint"]].head(100), use_container_width=True, hide_index=True)
