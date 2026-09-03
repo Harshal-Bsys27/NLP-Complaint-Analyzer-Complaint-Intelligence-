@@ -1,0 +1,28 @@
+{
+  "accuracy": 0.9407571677490891,
+  "precision": 0.8676444113293055,
+  "recall": 0.9473281963744747,
+  "f1": 0.9009462494873898,
+  "labels": [
+    "Credit Reporting Or Other Personal Consumer Reports",
+    "Debt collection",
+    "Mortgage"
+  ],
+  "confusion_matrix": [
+    [
+      1101,
+      77,
+      7
+    ],
+    [
+      490,
+      8970,
+      133
+    ],
+    [
+      13,
+      28,
+      1807
+    ]
+  ]
+}
