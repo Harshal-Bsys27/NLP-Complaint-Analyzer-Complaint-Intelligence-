@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from html import escape
 from pathlib import Path
+from textwrap import fill
 
 import matplotlib
 matplotlib.use("Agg")
@@ -36,15 +37,24 @@ st.markdown(
     [data-testid="stHeader"] { background:transparent; }
     [data-testid="stSidebar"] { background:#101817; border-right:1px solid var(--line); }
     [data-testid="stSidebar"] > div:first-child { padding:2rem 1.25rem; }
-    .block-container { max-width:1240px; padding:3.5rem 3rem 5rem; }
-    h1 { font-size:clamp(2.6rem,5vw,5.6rem) !important; line-height:.96 !important; font-weight:800 !important; max-width:760px; margin:1rem 0 !important; }
+    .block-container { max-width:1240px; padding:2.5rem 3rem 5rem; }
+    h1 { font-size:clamp(2.4rem,4vw,4rem) !important; line-height:1.02 !important; font-weight:800 !important; max-width:760px; margin:1rem 0 !important; }
     .eyebrow, .mono, .side-kicker { font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:.12em; font-size:.68rem; color:var(--mint); }
     .eyebrow { display:inline-flex; align-items:center; gap:.55rem; }
     .eyebrow::before { content:""; display:inline-block; width:26px; height:1px; background:var(--mint); }
     .hero-copy { color:var(--muted); max-width:610px; font-size:1.03rem; line-height:1.7; margin-bottom:2.4rem; }
-    .side-brand { font-size:1.1rem; font-weight:800; color:var(--ink); margin-bottom:2.8rem; }
-    .side-brand span { color:var(--mint); }
+    .side-brand { font-size:1.38rem; line-height:1.08; font-weight:800; color:var(--ink); letter-spacing:-.01em; margin-bottom:2.8rem; }
+    .side-brand span { display:block; color:var(--mint); }
     .side-note { color:var(--muted); font-size:.79rem; line-height:1.65; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); }
+    .top-nav { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; border-bottom:1px solid var(--line); padding:.2rem 0 1.25rem; margin-bottom:2.8rem; }
+    .product-lockup { display:flex; align-items:center; gap:.75rem; }
+    .product-mark { display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--mint); border-radius:7px; color:var(--mint); font-family:'DM Mono',monospace; font-size:.72rem; font-weight:500; }
+    .product-name { color:var(--ink); font-size:.88rem; font-weight:800; letter-spacing:.01em; }
+    .product-name small { display:block; color:var(--muted); font-family:'DM Mono',monospace; font-size:.58rem; font-weight:400; letter-spacing:.1em; margin-top:.2rem; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:1.7rem; color:var(--muted); font-family:'DM Mono',monospace; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; }
+    .nav-links .active { color:var(--ink); }
+    .nav-status { display:flex; align-items:center; gap:.45rem; color:var(--muted); font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-status::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(182,243,107,.1); }
     div[data-testid="stTextArea"] textarea { background:rgba(17,24,23,.88); color:var(--ink); border:1px solid var(--line); border-radius:12px; min-height:180px; font-size:1.05rem; padding:1.1rem; }
     div[data-testid="stTextArea"] textarea:focus { border-color:var(--mint); box-shadow:0 0 0 1px var(--mint),0 0 28px rgba(182,243,107,.08); }
     div[data-testid="stButton"] button { background:var(--mint); color:#142016; border:0; border-radius:8px; padding:.8rem 1.35rem; font-weight:800; transition:transform .2s ease, box-shadow .2s ease; }
@@ -63,17 +73,20 @@ st.markdown(
     .analysis-title span { color:var(--mint); font-family:'DM Mono',monospace; font-size:.65rem; font-weight:400; }
     .analysis-row { border-top:1px solid var(--line); padding:.95rem 0; color:var(--muted); line-height:1.6; font-size:.88rem; }
     .analysis-row b { color:var(--ink); font-weight:600; }
+    .status-strip { display:flex; align-items:center; gap:.7rem; background:rgba(31,43,40,.7); border:1px solid var(--line); border-radius:8px; color:var(--ink); padding:.7rem .85rem; margin:1.2rem 0; font-size:.8rem; }
+    .status-strip span:last-child { color:var(--muted); margin-left:auto; }
+    .status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
     [data-testid="stMetric"] { background:rgba(20,28,27,.78); border:1px solid var(--line); border-radius:10px; padding:1rem; }
     [data-testid="stMetricLabel"] { color:var(--muted); } [data-testid="stMetricValue"] { color:var(--mint); }
     @keyframes rise-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
     @keyframes card-in { from { opacity:0; transform:translateY(22px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
     @keyframes blink { 50% { opacity:.4; } }
     @media (max-width:800px) { .block-container { padding:2.5rem 1.2rem 4rem; } h1 { font-size:3rem !important; } }
+    @media (max-width:800px) { .top-nav { align-items:flex-start; } .nav-links { display:none; } .nav-status { margin-top:.3rem; } }
     </style>
     """,
     unsafe_allow_html=True,
 )
-
 
 @st.cache_data
 def load_demo_dataset():
@@ -112,45 +125,136 @@ def load_demo_dataset():
     return pd.DataFrame(sample_data)
 
 
+@st.cache_data(show_spinner="Preparing dashboard analytics...")
+def load_dashboard_data(data_path: str):
+    source = pd.read_csv(data_path, usecols=["Consumer complaint narrative", "Product"])
+    data = source.dropna(subset=["Consumer complaint narrative", "Product"]).rename(
+        columns={"Consumer complaint narrative": "complaint", "Product": "category"}
+    )
+    # Dashboard signals use fast keyword scans; detailed analysis still uses the full NLP pipeline.
+    text = data["complaint"].astype(str).str.lower()
+    negative_pattern = r"refund|charged|fraud|error|late|delay|blocked|wrong|issue|angry|unauthorized|dispute|debt|never|missing|deny|poor"
+    positive_pattern = r"thanks|resolved|fixed|helpful|happy|good|great|supportive|quick|improved|satisfied"
+    high_pattern = r"blocked|unauthorized|fraud|security|charged|duplicate|urgent|breach|hack|lost|payment|refund|money|illegal"
+    medium_pattern = r"delay|late|error|issue|wrong|slow|missing|problem|unable|cancel|service"
+    negative = text.str.count(negative_pattern, flags=2)
+    positive = text.str.count(positive_pattern, flags=2)
+    data["sentiment"] = "NEUTRAL"
+    data.loc[negative > positive, "sentiment"] = "NEGATIVE"
+    data.loc[positive > negative, "sentiment"] = "POSITIVE"
+    data["priority"] = "LOW"
+    data.loc[text.str.contains(medium_pattern, regex=True, na=False), "priority"] = "MEDIUM"
+    data.loc[text.str.contains(high_pattern, regex=True, na=False), "priority"] = "HIGH"
+    return data
+
+
+@st.cache_data
+def load_evaluation_metrics():
+    metrics_path = Path("models/evaluation_metrics.json")
+    if not metrics_path.exists():
+        return None
+    with metrics_path.open(encoding="utf-8") as metrics_file:
+        return json.load(metrics_file)
+
+
 def show_dashboard():
     data_path = Path("data/complaints.csv")
     using_demo = not data_path.exists()
-    if using_demo:
-        data = load_demo_dataset()
-    else:
-        source = pd.read_csv(data_path)
-        text_column = "Consumer complaint narrative"
-        category_column = "Product"
-        data = source.dropna(subset=[text_column, category_column]).rename(
-            columns={text_column: "complaint", category_column: "category"}
-        )
-        data["sentiment"] = data["complaint"].apply(lambda text: analyze_sentiment(text)["label"])
-        data["priority"] = data["complaint"].apply(estimate_priority)
+    data = load_demo_dataset() if using_demo else load_dashboard_data(str(data_path))
 
     st.markdown('<div class="eyebrow">Signal overview / 02</div>', unsafe_allow_html=True)
     st.header("Complaint pulse")
     st.caption("A compact view of the signals available in the current analysis workspace.")
     if using_demo:
         st.info("Demo dataset active. Add data/complaints.csv to see analytics from your real dataset.")
+    categories = sorted(data["category"].dropna().unique().tolist())
+    selected_categories = st.multiselect("Filter by category", categories, default=categories)
+    view = data[data["category"].isin(selected_categories)] if selected_categories else data.iloc[0:0]
+    metrics = load_evaluation_metrics()
+    model_ready = (Path("models/complaint_classifier.joblib").exists() and Path("models/tfidf_vectorizer.joblib").exists())
+    status_label = "Trained model active" if model_ready else "Demo mode active"
+    status_color = "#197d68" if model_ready else "#a56a00"
+    st.markdown(f'<div class="status-strip"><span class="status-dot" style="background:{status_color}"></span><b>{status_label}</b><span>{"Metrics from the saved evaluation run" if metrics else "Train a model to populate evaluation metrics"}</span></div>', unsafe_allow_html=True)
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Total complaints", len(data))
-    col2.metric("Negative sentiment", int((data['sentiment'] == 'NEGATIVE').sum()))
-    col3.metric("High priority", int((data['priority'] == 'HIGH').sum()))
-    col4.metric("Categories", data['category'].nunique())
+    col1.metric("Complaints in view", f"{len(view):,}")
+    col2.metric("Negative sentiment", f"{(view['sentiment'] == 'NEGATIVE').sum():,}")
+    col3.metric("High priority", f"{(view['priority'] == 'HIGH').sum():,}")
+    col4.metric("Categories", view['category'].nunique())
 
-    fig, ax = plt.subplots(2, 2, figsize=(12, 8))
-    sns.countplot(data=data, x='category', ax=ax[0, 0])
-    ax[0, 0].set_title('Category Distribution')
-    ax[0, 0].tick_params(axis='x', rotation=45)
+    st.markdown('<div class="analysis-panel" style="margin-top:1.5rem">', unsafe_allow_html=True)
+    chart_col, sentiment_col = st.columns([1.45, 1])
 
-    sns.countplot(data=data, x='sentiment', ax=ax[0, 1])
-    ax[0, 1].set_title('Sentiment Distribution')
+    with chart_col:
+        category_counts = view["category"].value_counts().sort_values()
+        category_labels = [fill(str(label), width=25) for label in category_counts.index]
+        fig, axis = plt.subplots(figsize=(8, max(3.2, len(category_counts) * .58)))
+        fig.patch.set_facecolor("#101716")
+        axis.set_facecolor("#101716")
+        bars = axis.barh(category_labels, category_counts.values, color="#b6f36b", height=.58)
+        axis.set_title("Complaints by category", loc="left", color="#f5f7f4", fontsize=13, fontweight="bold", pad=16)
+        axis.tick_params(axis="y", colors="#c7d0cb", labelsize=9, length=0, pad=8)
+        axis.tick_params(axis="x", colors="#7f8c86", labelsize=8)
+        axis.grid(axis="x", color="#2b3935", linewidth=.7, alpha=.7)
+        axis.set_axisbelow(True)
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+        for bar, value in zip(bars, category_counts.values):
+            axis.text(value, bar.get_y() + bar.get_height() / 2, f"  {value:,}", va="center", color="#f5f7f4", fontsize=9)
+        fig.tight_layout(pad=1.5)
+        st.pyplot(fig, use_container_width=True)
+        plt.close(fig)
 
-    sns.countplot(data=data, x='priority', ax=ax[1, 0])
-    ax[1, 0].set_title('Priority Distribution')
+    with sentiment_col:
+        sentiment_counts = view["sentiment"].value_counts().reindex(["NEGATIVE", "NEUTRAL", "POSITIVE"]).dropna()
+        fig, axis = plt.subplots(figsize=(5.5, 3.8))
+        fig.patch.set_facecolor("#101716")
+        axis.set_facecolor("#101716")
+        bars = axis.bar(sentiment_counts.index, sentiment_counts.values, color=["#ff8e73", "#8e9a94", "#85e4d1"], width=.58)
+        axis.set_title("Sentiment signal", loc="left", color="#f5f7f4", fontsize=13, fontweight="bold", pad=16)
+        axis.tick_params(axis="x", colors="#c7d0cb", labelsize=8, length=0)
+        axis.tick_params(axis="y", colors="#7f8c86", labelsize=8)
+        axis.grid(axis="y", color="#2b3935", linewidth=.7, alpha=.7)
+        axis.set_axisbelow(True)
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+        for bar, value in zip(bars, sentiment_counts.values):
+            axis.text(bar.get_x() + bar.get_width() / 2, value, f"{value:,}", ha="center", va="bottom", color="#f5f7f4", fontsize=9)
+        fig.tight_layout(pad=1.5)
+        st.pyplot(fig, use_container_width=True)
+        plt.close(fig)
 
-    ax[1, 1].axis('off')
-    st.pyplot(fig)
+    priority_counts = view["priority"].value_counts().reindex(["HIGH", "MEDIUM", "LOW"]).dropna()
+    fig, axis = plt.subplots(figsize=(8, 3.2))
+    fig.patch.set_facecolor("#101716")
+    axis.set_facecolor("#101716")
+    bars = axis.bar(priority_counts.index, priority_counts.values, color=["#ff8e73", "#f3c969", "#b6f36b"], width=.58)
+    axis.set_title("Priority distribution", loc="left", color="#f5f7f4", fontsize=13, fontweight="bold", pad=16)
+    axis.tick_params(axis="x", colors="#c7d0cb", labelsize=9, length=0)
+    axis.tick_params(axis="y", colors="#7f8c86", labelsize=8)
+    axis.grid(axis="y", color="#2b3935", linewidth=.7, alpha=.7)
+    axis.set_axisbelow(True)
+    for spine in axis.spines.values():
+        spine.set_visible(False)
+    for bar, value in zip(bars, priority_counts.values):
+        axis.text(bar.get_x() + bar.get_width() / 2, value, f"{value:,}", ha="center", va="bottom", color="#f5f7f4", fontsize=9)
+    fig.tight_layout(pad=1.5)
+    st.pyplot(fig, use_container_width=True)
+    plt.close(fig)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+    if metrics:
+        st.subheader("Model evaluation")
+        score_col1, score_col2, score_col3, score_col4 = st.columns(4)
+        score_col1.metric("Accuracy", f"{metrics['accuracy'] * 100:.2f}%")
+        score_col2.metric("Macro precision", f"{metrics['precision'] * 100:.2f}%")
+        score_col3.metric("Macro recall", f"{metrics['recall'] * 100:.2f}%")
+        score_col4.metric("Macro F1", f"{metrics['f1'] * 100:.2f}%")
+        matrix = pd.DataFrame(metrics["confusion_matrix"], index=metrics["labels"], columns=metrics["labels"])
+        st.caption("Confusion matrix: rows are actual categories and columns are predicted categories.")
+        st.dataframe(matrix, use_container_width=True)
+
+    st.subheader("Complaint records")
+    st.dataframe(view[["category", "sentiment", "priority", "complaint"]].head(100), use_container_width=True, hide_index=True)
 
 
 def analyze_single_text(text: str):
@@ -199,10 +303,15 @@ def analyze_single_text(text: str):
     }
 
 
-st.sidebar.markdown('<div class="side-brand">COMPLAINT<span>\u00b7</span>INTELLIGENCE</div>', unsafe_allow_html=True)
+st.sidebar.markdown('<div class="side-brand">Complaint<span>Intelligence</span></div>', unsafe_allow_html=True)
 st.sidebar.markdown('<div class="side-kicker">Workspace</div>', unsafe_allow_html=True)
 menu = st.sidebar.radio("Navigation", ["Home / Analyzer", "Dashboard"], label_visibility="collapsed")
 st.sidebar.markdown('<div class="side-note">A focused NLP workspace for turning unstructured customer language into an actionable support signal.</div>', unsafe_allow_html=True)
+active_workspace = "Analyzer" if menu == "Home / Analyzer" else "Analytics"
+st.markdown(
+    f'<div class="top-nav"><div class="product-lockup"><div class="product-mark">R</div><div class="product-name">Resolve Desk<small>Intelligent complaint operations</small></div></div><div class="nav-links"><span class="active">{active_workspace}</span><span>Model workspace</span></div><div class="nav-status">Workspace online</div></div>',
+    unsafe_allow_html=True,
+)
 
 if "history" not in st.session_state:
     st.session_state.history = []
