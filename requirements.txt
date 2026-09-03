@@ -7,3 +7,5 @@ matplotlib
 keras
 tensorflow
 seaborn
+streamlit
+joblib
