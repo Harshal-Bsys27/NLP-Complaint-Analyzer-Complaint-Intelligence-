@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -106,6 +107,19 @@ def train_and_evaluate():
     VECTOR_PATH = MODELS_DIR / "tfidf_vectorizer.joblib"
     joblib.dump(model, MODEL_PATH)
     joblib.dump(vectorizer, VECTOR_PATH)
+    with open(MODELS_DIR / "evaluation_metrics.json", "w", encoding="utf-8") as metrics_file:
+        json.dump(
+            {
+                "accuracy": metrics["accuracy"],
+                "precision": metrics["precision"],
+                "recall": metrics["recall"],
+                "f1": metrics["f1"],
+                "labels": sorted(y.unique().tolist()),
+                "confusion_matrix": metrics["confusion_matrix"].tolist(),
+            },
+            metrics_file,
+            indent=2,
+        )
 
     print("Training complete.")
     print(f"Accuracy: {metrics['accuracy']:.4f}")
