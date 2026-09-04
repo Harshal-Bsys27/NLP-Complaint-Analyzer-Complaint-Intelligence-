@@ -21,6 +21,12 @@ def test_department_mapping_for_billing():
     assert recommend_department("Billing / Payment") == "Billing & Payments"
 
 
+def test_department_mapping_matches_trained_categories():
+    assert recommend_department("Debt collection") == "Debt Resolution Team"
+    assert recommend_department("Mortgage") == "Mortgage Support"
+    assert recommend_department("Credit reporting") == "Credit & Reporting Support"
+
+
 def test_sentiment_for_negative_text():
     score = analyze_sentiment("I am very angry because my refund was never processed")
     assert score["label"] == "NEGATIVE"
