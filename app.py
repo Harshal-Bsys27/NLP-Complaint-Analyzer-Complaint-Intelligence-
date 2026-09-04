@@ -206,7 +206,7 @@ def show_dashboard():
         for bar, value in zip(bars, category_counts.values):
             axis.text(value, bar.get_y() + bar.get_height() / 2, f"  {value:,}", va="center", color="#f5f7f4", fontsize=9)
         fig.tight_layout(pad=1.5)
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
 
     with sentiment_col:
@@ -225,7 +225,7 @@ def show_dashboard():
         for bar, value in zip(bars, sentiment_counts.values):
             axis.text(bar.get_x() + bar.get_width() / 2, value, f"{value:,}", ha="center", va="bottom", color="#f5f7f4", fontsize=9)
         fig.tight_layout(pad=1.5)
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
 
     priority_counts = view["priority"].value_counts().reindex(["HIGH", "MEDIUM", "LOW"]).dropna()
@@ -243,7 +243,7 @@ def show_dashboard():
     for bar, value in zip(bars, priority_counts.values):
         axis.text(bar.get_x() + bar.get_width() / 2, value, f"{value:,}", ha="center", va="bottom", color="#f5f7f4", fontsize=9)
     fig.tight_layout(pad=1.5)
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -258,12 +258,12 @@ def show_dashboard():
         st.markdown("**Confusion matrix**")
         st.caption("Rows are actual categories. Columns are predicted categories.")
         matrix = pd.DataFrame(metrics["confusion_matrix"], index=metrics["labels"], columns=metrics["labels"])
-        st.dataframe(matrix, use_container_width=True)
+        st.dataframe(matrix, width="stretch")
     else:
         st.warning("Evaluation results are not available yet. Run `python train_model.py` to generate them.")
 
     st.subheader("Complaint records")
-    st.dataframe(view[["category", "sentiment", "priority", "complaint"]].head(100), use_container_width=True, hide_index=True)
+    st.dataframe(view[["category", "sentiment", "priority", "complaint"]].head(100), width="stretch", hide_index=True)
 
 
 def analyze_single_text(text: str):
@@ -272,6 +272,9 @@ def analyze_single_text(text: str):
 
     if len(text.strip()) < 5:
         raise ValueError("Complaint is too short for reliable classification.")
+
+    if len(text) > 5000:
+        raise ValueError("Complaint is too long. Please keep it below 5,000 characters.")
 
     cleaned = preprocess_text(text)
     keywords = extract_keywords(text, top_n=8)
@@ -330,10 +333,9 @@ if menu == "Home / Analyzer":
     st.title("Make every complaint actionable.")
     st.markdown('<div class="hero-copy">A calm, intelligent triage layer for support teams. Understand what happened, how urgent it is, and where it needs to go next.</div>', unsafe_allow_html=True)
     samples = {
-        "Billing issue": "I was charged twice for my order and nobody has processed my refund.",
-        "Account security": "My account was blocked and I can see an unauthorized transaction.",
-        "Delivery delay": "My package is late and the tracking information has not updated.",
-        "Technical problem": "The mobile app crashes whenever I try to open my account settings.",
+        "Credit reporting": "The credit report contains incorrect information and my dispute was not fixed.",
+        "Debt collection": "A debt collector keeps contacting me about a debt that I already paid.",
+        "Mortgage": "My mortgage payment was recorded incorrectly and I need help correcting it.",
     }
     sample_choice = st.selectbox("Quick start", ["Write your own complaint"] + list(samples), label_visibility="collapsed")
     default_text = samples.get(sample_choice, "")
@@ -376,4 +378,4 @@ if menu == "Home / Analyzer" and st.session_state.history:
         {"Time": item["created_at"], "Complaint": item["complaint"][:72], "Category": item["category"], "Priority": item["priority"], "Sentiment": item["sentiment"]["label"]}
         for item in st.session_state.history
     ])
-    st.dataframe(history_frame, use_container_width=True, hide_index=True)
+    st.dataframe(history_frame, width="stretch", hide_index=True)
