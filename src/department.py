@@ -3,6 +3,10 @@ def recommend_department(category: str) -> str:
     key = str(category or "").strip().lower()
 
     mapping = {
+        "credit reporting": "Credit & Reporting Support",
+        "credit report": "Credit & Reporting Support",
+        "debt collection": "Debt Resolution Team",
+        "mortgage": "Mortgage Support",
         "billing / payment": "Billing & Payments",
         "billing": "Billing & Payments",
         "payment": "Billing & Payments",
