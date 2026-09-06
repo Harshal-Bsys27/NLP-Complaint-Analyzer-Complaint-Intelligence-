@@ -159,6 +159,15 @@ def load_evaluation_metrics():
         return json.load(metrics_file)
 
 
+@st.cache_data
+def load_model_comparison():
+    comparison_path = PROJECT_ROOT / "models" / "model_comparison.json"
+    if not comparison_path.exists():
+        return None
+    with comparison_path.open(encoding="utf-8") as comparison_file:
+        return pd.DataFrame(json.load(comparison_file))
+
+
 def show_dashboard():
     data_path = PROJECT_ROOT / "data" / "complaints.csv"
     using_demo = not data_path.exists()
@@ -261,6 +270,17 @@ def show_dashboard():
         st.dataframe(matrix, width="stretch")
     else:
         st.warning("Evaluation results are not available yet. Run `python train_model.py` to generate them.")
+
+    comparison = load_model_comparison()
+    if comparison is not None:
+        st.subheader("Model comparison")
+        st.caption("All models use the same preprocessing, TF-IDF features, train/test split, and macro-averaged metrics.")
+        comparison_view = comparison.copy()
+        for column in ["accuracy", "precision", "recall", "f1"]:
+            comparison_view[column] = (comparison_view[column] * 100).round(2).map(lambda value: f"{value:.2f}%")
+        st.dataframe(comparison_view, width="stretch", hide_index=True)
+    else:
+        st.info("Model comparison is not available yet. Run `python evaluate_models.py` to compare Logistic Regression, Linear SVM, and Naive Bayes.")
 
     st.subheader("Complaint records")
     st.dataframe(view[["category", "sentiment", "priority", "complaint"]].head(100), width="stretch", hide_index=True)
