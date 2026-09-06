@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 import joblib
+import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = PROJECT_ROOT / "models"
@@ -33,6 +34,15 @@ def predict_category(text: str):
     prepared = preprocess_text(text)
     transformed = vectorizer.transform([prepared])
     prediction = model.predict(transformed)[0]
-    probabilities = model.predict_proba(transformed)[0]
-    confidence = float(max(probabilities))
+    if hasattr(model, "predict_proba"):
+        probabilities = model.predict_proba(transformed)[0]
+        confidence = float(max(probabilities))
+    else:
+        scores = model.decision_function(transformed)
+        if scores.ndim == 1:
+            confidence = float(1 / (1 + np.exp(-abs(scores[0]))))
+        else:
+            sorted_scores = np.sort(scores[0])
+            margin = float(sorted_scores[-1] - sorted_scores[-2])
+            confidence = float(1 / (1 + np.exp(-margin)))
     return prediction, confidence
