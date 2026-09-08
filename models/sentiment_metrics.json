@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.75,
+  "precision": 0.7510282115545274,
+  "recall": 0.75,
+  "f1": 0.7497437375872894,
+  "labels": [
+    "NEGATIVE",
+    "POSITIVE"
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n    NEGATIVE       0.73      0.78      0.76      1000\n    POSITIVE       0.77      0.72      0.74      1000\n\n    accuracy                           0.75      2000\n   macro avg       0.75      0.75      0.75      2000\nweighted avg       0.75      0.75      0.75      2000\n",
+  "dataset": "NLTK Twitter Samples"
+}
