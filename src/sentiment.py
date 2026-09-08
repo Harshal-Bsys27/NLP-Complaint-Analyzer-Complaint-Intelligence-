@@ -1,4 +1,10 @@
+from pathlib import Path
+
+import joblib
+
 from src.preprocessing import preprocess_text
+
+ROOT = Path(__file__).resolve().parents[1]
 
 NEGATIVE_WORDS = {
     "refund",
@@ -57,18 +63,33 @@ def analyze_sentiment(text: str) -> dict:
     pos_hits = [token for token in tokens if token in POSITIVE_WORDS]
     neg_hits = [token for token in tokens if token in NEGATIVE_WORDS]
 
-    score = len(pos_hits) - len(neg_hits)
+    model_path = ROOT / "models" / "sentiment_model.joblib"
+    vectorizer_path = ROOT / "models" / "sentiment_vectorizer.joblib"
+    model_used = False
+    confidence = None
 
-    if score > 0:
-        label = "POSITIVE"
-    elif score < 0:
-        label = "NEGATIVE"
+    if model_path.exists() and vectorizer_path.exists() and cleaned:
+        model = joblib.load(model_path)
+        vectorizer = joblib.load(vectorizer_path)
+        transformed = vectorizer.transform([cleaned])
+        label = str(model.predict(transformed)[0])
+        if hasattr(model, "predict_proba"):
+            confidence = float(max(model.predict_proba(transformed)[0]))
+        model_used = True
     else:
-        label = "NEUTRAL"
+        score = len(pos_hits) - len(neg_hits)
+        if score > 0:
+            label = "POSITIVE"
+        elif score < 0:
+            label = "NEGATIVE"
+        else:
+            label = "NEUTRAL"
 
     return {
         "label": label,
-        "score": score,
+        "score": len(pos_hits) - len(neg_hits),
         "positive_terms": pos_hits,
         "negative_terms": neg_hits,
+        "confidence": confidence,
+        "model_used": model_used,
     }
