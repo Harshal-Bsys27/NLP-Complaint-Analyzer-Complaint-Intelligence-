@@ -46,3 +46,22 @@ def predict_category(text: str):
             margin = float(sorted_scores[-1] - sorted_scores[-2])
             confidence = float(1 / (1 + np.exp(-margin)))
     return prediction, confidence
+
+
+def get_category_terms(category: str, top_n: int = 8):
+    """Return high-weight TF-IDF terms supporting a predicted category."""
+    model, vectorizer = load_model_bundle()
+    if not hasattr(model, "coef_"):
+        return []
+
+    try:
+        class_index = list(model.classes_).index(category)
+    except ValueError:
+        return []
+
+    weights = model.coef_[class_index]
+    if len(model.classes_) == 2 and class_index == 1:
+        weights = model.coef_[0]
+    indices = np.argsort(weights)[-top_n:][::-1]
+    terms = vectorizer.get_feature_names_out()
+    return [str(terms[index]) for index in indices if weights[index] > 0]
