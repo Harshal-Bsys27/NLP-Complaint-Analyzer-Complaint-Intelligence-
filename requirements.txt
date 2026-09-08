@@ -9,3 +9,6 @@ tensorflow
 seaborn
 streamlit
 joblib
+fastapi
+uvicorn[standard]
+python-multipart
