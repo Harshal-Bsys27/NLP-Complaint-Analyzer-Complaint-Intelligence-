@@ -132,6 +132,12 @@ This will:
 - evaluate performance
 - save the trained model and vectorizer
 
+To train the separate sentiment classifier:
+
+   python train_sentiment.py
+
+It uses the labeled NLTK Twitter Samples corpus with TF-IDF and Logistic Regression. The complaint analyzer uses this saved sentiment model when available and falls back to transparent keyword indicators if the sentiment artifacts are missing.
+
 ## How to Run the Application
 
 Start the app with:
@@ -139,6 +145,23 @@ Start the app with:
 streamlit run app.py
 
 Then open the local URL displayed in the terminal.
+
+## Premium React + FastAPI Interface
+
+For the advanced frontend, run the API and frontend in separate terminals.
+
+API:
+
+   .\\.venv\\Scripts\\Activate.ps1
+   python -m uvicorn api.main:app --reload --port 8000
+
+Frontend:
+
+   cd frontend
+   npm install
+   npm run dev
+
+Open `http://localhost:5173`. The React interface uses the same trained NLP model through FastAPI. See [DEPLOYMENT.md](DEPLOYMENT.md) for public hosting instructions.
 
 ## Project Structure
 
@@ -189,3 +212,7 @@ NLP_Complaint_Analyzer/
 - TF-IDF and text classification source materials
 
 This project is an academic NLP mini-project and is intended for learning, explanation, and demonstration rather than production deployment.
+
+## Master Project Guide
+
+For the complete current architecture, training workflow, model results, API reference, deployment process, testing checklist, limitations, viva notes, and future update protocol, see [MASTER_PROJECT_GUIDE.md](MASTER_PROJECT_GUIDE.md).
