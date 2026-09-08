@@ -1,0 +1,4 @@
+text,sentiment
+"The incorrect information on my credit report was never fixed",NEGATIVE
+"The support team resolved my issue quickly",POSITIVE
+"I received a response about my complaint",NEUTRAL
