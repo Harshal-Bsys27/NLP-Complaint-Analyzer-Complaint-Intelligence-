@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Intelligent Customer Complaint Analyzer - Mini Project Report</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9d9d9; color: #111; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.45; }
+  .page { width: 210mm; min-height: 297mm; margin: 12mm auto; padding: 22mm 20mm 20mm 25mm; background: #fff; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .page-number { position: absolute; bottom: 10mm; left: 0; right: 0; text-align: center; font-size: 10pt; }
+  h1, h2, h3, h4 { text-align: center; margin: 0.5em 0; line-height: 1.2; }
+  h1 { font-size: 22pt; text-transform: uppercase; }
+  h2 { font-size: 17pt; text-transform: uppercase; }
+  h3 { font-size: 14pt; text-align: left; }
+  h4 { font-size: 13pt; text-align: left; }
+  p { text-align: justify; margin: 0 0 10px; }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .small { font-size: 10pt; }
+  .spacer-lg { height: 32mm; }
+  .spacer-md { height: 18mm; }
+  .rule { border-top: 1px solid #111; margin: 14px 0; }
+  .box { border: 1px solid #222; padding: 12px; margin: 12px 0; }
+  .signature { display: flex; justify-content: space-between; margin-top: 55mm; }
+  .signature div { width: 30%; text-align: center; border-top: 1px solid #111; padding-top: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 11pt; }
+  th, td { border: 1px solid #222; padding: 7px; vertical-align: top; }
+  th { background: #e8e8e8; text-align: center; }
+  ul, ol { margin-top: 5px; }
+  li { margin: 5px 0; }
+  .toc td:first-child { width: 12%; text-align: center; }
+  .toc td:last-child { width: 15%; text-align: center; }
+  .diagram { border: 1px solid #222; padding: 12px; margin: 12px 0; text-align: center; }
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .node { border: 1px solid #111; padding: 7px 15px; min-width: 190px; background: #f5f5f5; }
+  .arrow { font-size: 18pt; line-height: 1; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .placeholder { height: 62mm; border: 1px dashed #555; display: flex; align-items: center; justify-content: center; text-align: center; margin: 12px 0; color: #444; }
+  .code { font-family: Consolas, monospace; font-size: 9pt; border: 1px solid #555; padding: 10px; white-space: pre-wrap; background: #f7f7f7; }
+  .cover-line { margin: 14px 0; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="spacer-md"></div>
+  <div class="center"><strong>VISHNU WAMAN THAKUR CHARITABLE TRUST'S</strong></div>
+  <h1>VIVA INSTITUTE OF TECHNOLOGY</h1>
+  <p class="center">Shirgaon, Virar (East), Dist: Palghar-401305, Maharashtra</p>
+  <p class="center">Website: www.viva-technology.org</p>
+  <div class="spacer-lg"></div>
+  <h2>Mini Project Report</h2>
+  <h1>Intelligent Customer<br>Complaint Analyzer</h1>
+  <div class="spacer-md"></div>
+  <p class="center">Submitted in partial fulfillment of the requirements for the degree of</p>
+  <h3 class="center">Bachelor of Engineering</h3>
+  <p class="center">in Computer Science and Engineering (AI &amp; ML) Department</p>
+  <div class="spacer-md"></div>
+  <p class="center"><strong>Academic Year: 2026-27</strong></p>
+  <div class="page-number">1</div>
+</section>
+
+<section class="page">
+  <h2>Student and Project Details</h2>
+  <div class="spacer-md"></div>
+  <table>
+    <tr><th>Particular</th><th>Details</th></tr>
+    <tr><td>Project Title</td><td>Intelligent Customer Complaint Analyzer</td></tr>
+    <tr><td>Student Name</td><td>____________________________________________</td></tr>
+    <tr><td>Roll Number</td><td>____________________________________________</td></tr>
+    <tr><td>Examination Seat Number</td><td>____________________________________________</td></tr>
+    <tr><td>Branch</td><td>Computer Science and Engineering (AI &amp; ML)</td></tr>
+    <tr><td>Division / Batch</td><td>____________________________________________</td></tr>
+    <tr><td>Subject</td><td>____________________________________________</td></tr>
+    <tr><td>Guide Name</td><td>____________________________________________</td></tr>
+    <tr><td>Academic Year</td><td>2026-27</td></tr>
+  </table>
+  <div class="spacer-md"></div>
+  <h3>Declaration</h3>
+  <p>I hereby declare that this mini-project report titled <em>Intelligent Customer Complaint Analyzer</em> is prepared as part of the academic requirements of the Bachelor of Engineering programme. The work presented in this report is based on the implementation, experimentation, and documentation completed for the project.</p>
+  <div class="signature"><div>Student Signature</div><div>Guide Signature</div><div>HOD Signature</div></div>
+  <div class="page-number">2</div>
+</section>
+
+<section class="page">
+  <h2>Certificate</h2>
+  <div class="spacer-md"></div>
+  <p class="center"><strong>VISHNU WAMAN THAKUR CHARITABLE TRUST'S<br>VIVA INSTITUTE OF TECHNOLOGY</strong></p>
+  <p class="center">Department of Computer Science and Engineering (AI &amp; ML)</p>
+  <div class="spacer-md"></div>
+  <p>This is to certify that Mr./Ms. ______________________________________, Roll No. ____________, Exam Seat No. ____________, Branch ____________________, Semester _____, Academic Year 2026-27, has satisfactorily completed the mini project titled <strong>“Intelligent Customer Complaint Analyzer”</strong> as prescribed by the University of Mumbai.</p>
+  <p>The project work has been carried out under the guidance of the undersigned and is submitted in partial fulfillment of the requirements for the degree of Bachelor of Engineering in Computer Science and Engineering (AI &amp; ML).</p>
+  <div class="spacer-lg"></div>
+  <div class="signature"><div>Project Guide</div><div>Head of Department</div><div>Principal</div></div>
+  <div class="spacer-md"></div>
+  <p class="center">Place: ____________________</p>
+  <p class="center">Date: ____________________</p>
+  <div class="page-number">3</div>
+</section>
+
+<section class="page">
+  <h2>Acknowledgement</h2>
+  <p>We express our sincere gratitude to the management and faculty of Viva Institute of Technology for providing the facilities and academic environment required to complete this project.</p>
+  <p>We are thankful to the Department of Computer Science and Engineering (AI &amp; ML) for giving us the opportunity to work on a practical problem involving Natural Language Processing, machine learning, data analysis, and web application development.</p>
+  <p>We would like to thank our project guide, ________________________________, for valuable guidance, technical suggestions, regular feedback, and encouragement throughout the project lifecycle. The guidance helped us understand the problem, organize the implementation, evaluate the models, and document the final work.</p>
+  <p>We also acknowledge the developers and maintainers of Python, NLTK, scikit-learn, Pandas, FastAPI, Streamlit, React, and Vite. These open-source tools made it possible to build and demonstrate the complaint intelligence system.</p>
+  <p>Finally, we thank our classmates, friends, and family members for their support and encouragement during the planning, implementation, testing, and preparation of this report.</p>
+  <div class="spacer-md"></div>
+  <p class="right">Student Name: ____________________</p>
+  <p class="right">Roll No.: _________________________</p>
+  <div class="page-number">4</div>
+</section>
+
+<section class="page">
+  <h2>Abstract</h2>
+  <p>Organizations receive a large number of customer complaints through online forms, emails, support portals, reviews, and other communication channels. These complaints are usually written in free-form natural language and may contain spelling variations, abbreviations, incomplete information, and emotionally charged expressions. Manually reading, classifying, prioritizing, and routing every complaint is time-consuming and can lead to inconsistent decisions.</p>
+  <p>The Intelligent Customer Complaint Analyzer is an NLP-based academic system developed to automate the first stage of complaint handling. The system accepts a complaint narrative and produces a structured analysis consisting of the complaint category, sentiment, priority level, recommended department, confidence information, and important evidence terms.</p>
+  <p>The category classification pipeline applies text preprocessing, TF-IDF feature extraction, and a Linear Support Vector Classifier. Sentiment is analyzed using a Logistic Regression model with a fallback keyword-based approach. Priority estimation is implemented using transparent urgency rules, while department recommendation is performed through category-to-department mapping.</p>
+  <p>The project also contains two interfaces: a Streamlit application for academic demonstration and a React + FastAPI application for a richer dashboard experience. The current category model achieves 96.32% accuracy and a macro F1-score of 93.29% on the available local dataset.</p>
+  <div class="box"><strong>Keywords:</strong> Natural Language Processing, TF-IDF, Text Classification, Sentiment Analysis, Linear SVC, Customer Complaints, FastAPI, React Dashboard.</div>
+  <div class="page-number">5</div>
+</section>
+
+<section class="page">
+  <h2>Table of Contents</h2>
+  <table class="toc">
+    <tr><th>Sr. No.</th><th>Chapter / Section</th><th>Page</th></tr>
+    <tr><td>1</td><td>Introduction</td><td>7</td></tr>
+    <tr><td>2</td><td>Motivation and Problem Statement</td><td>8</td></tr>
+    <tr><td>3</td><td>Objectives and Scope</td><td>9</td></tr>
+    <tr><td>4</td><td>Literature and Background Study</td><td>10</td></tr>
+    <tr><td>5</td><td>Tools and Technologies</td><td>11</td></tr>
+    <tr><td>6</td><td>Dataset and Data Preparation</td><td>12</td></tr>
+    <tr><td>7</td><td>System Architecture and Design</td><td>13</td></tr>
+    <tr><td>8</td><td>NLP Methodology</td><td>14</td></tr>
+    <tr><td>9</td><td>Algorithms and Mathematical Concepts</td><td>15</td></tr>
+    <tr><td>10</td><td>Implementation Details</td><td>16</td></tr>
+    <tr><td>11</td><td>Application Interfaces and Features</td><td>17</td></tr>
+    <tr><td>12</td><td>Testing and Validation</td><td>18</td></tr>
+    <tr><td>13</td><td>Results and Discussion</td><td>19</td></tr>
+    <tr><td>14</td><td>Conclusion, Limitations and Future Scope</td><td>20</td></tr>
+  </table>
+  <div class="box"><strong>Note:</strong> Page numbers are arranged for this print layout. If content is edited or screenshots are inserted, update the table of contents after printing/exporting.</div>
+  <div class="page-number">6</div>
+</section>
+
+<section class="page">
+  <h2>1. Introduction</h2>
+  <p>Customer complaints provide valuable information about the quality, reliability, accessibility, and performance of products and services. A complaint may describe a billing error, an account problem, a delay, an incorrect transaction, a debt collection issue, or a failure in customer support. Since the information is commonly submitted as free-form text, it is difficult to process consistently using simple keyword searches alone.</p>
+  <p>Natural Language Processing provides techniques for converting human language into a structured representation that can be analyzed by a computer. In this project, complaint narratives are cleaned, normalized, converted into numerical features, and classified using supervised machine learning.</p>
+  <h3>Need for Automation</h3>
+  <ul>
+    <li>Manual classification becomes slow when complaint volume increases.</li>
+    <li>Different employees may assign different categories to similar complaints.</li>
+    <li>Urgent or highly negative complaints may not be identified quickly.</li>
+    <li>Incorrect routing increases response time and operational cost.</li>
+    <li>Historical complaint data is difficult to analyze without structured labels.</li>
+  </ul>
+  <h3>Project Overview</h3>
+  <p>The proposed system acts as an intelligent first-level assistant. It does not replace a human support officer. Instead, it provides a quick and explainable recommendation so that an employee can verify the result and continue with the appropriate resolution process.</p>
+  <div class="page-number">7</div>
+</section>
+
+<section class="page">
+  <h2>2. Motivation and Problem Statement</h2>
+  <h3>Motivation</h3>
+  <p>The motivation for this project comes from the need to make complaint handling faster and more consistent. A customer expects a complaint to reach the right team without unnecessary forwarding. A support organization also needs to understand common problem areas and identify changes in complaint volume over time.</p>
+  <p>An automated classifier can assist by assigning an initial category as soon as the complaint is received. Sentiment and priority indicators add further information that helps staff decide which cases require immediate attention.</p>
+  <h3>Problem Statement</h3>
+  <p>Given a customer complaint written in natural language, develop a system that can preprocess the text, predict its category, estimate its sentiment and urgency, recommend a responsible department, and present the result in a clear interface.</p>
+  <h3>Existing Challenges</h3>
+  <table><tr><th>Challenge</th><th>Effect</th></tr>
+    <tr><td>Unstructured language</td><td>The same issue can be described using different words and sentence structures.</td></tr>
+    <tr><td>Noisy text</td><td>URLs, punctuation, repeated characters, and incomplete sentences can reduce model quality.</td></tr>
+    <tr><td>Class imbalance</td><td>Some complaint categories may contain many more examples than others.</td></tr>
+    <tr><td>Ambiguous complaints</td><td>A single complaint can mention multiple issues or departments.</td></tr>
+    <tr><td>Limited labels</td><td>Sentiment and urgency labels may not be available in the original dataset.</td></tr>
+  </table>
+  <div class="page-number">8</div>
+</section>
+
+<section class="page">
+  <h2>3. Objectives and Scope</h2>
+  <h3>Objectives</h3>
+  <ol>
+    <li>Collect and prepare customer complaint text for analysis.</li>
+    <li>Apply NLP preprocessing consistently during training and prediction.</li>
+    <li>Represent complaint text using TF-IDF word and phrase features.</li>
+    <li>Train a supervised model for complaint category classification.</li>
+    <li>Build a sentiment analysis component for emotional polarity.</li>
+    <li>Estimate urgency using understandable priority rules.</li>
+    <li>Recommend a department using the predicted category.</li>
+    <li>Display the result through a simple and a premium web interface.</li>
+    <li>Evaluate the system using established classification metrics.</li>
+  </ol>
+  <h3>Scope</h3>
+  <p>The system is designed for first-level complaint triage. It can be used by a support employee, a project evaluator, or a learner who wants to understand the complete NLP workflow from data preparation to user interface.</p>
+  <p>The implementation supports individual complaint analysis and dashboard-level exploration of available complaint records. It also includes saved model artifacts so that the application can perform inference without retraining each time it starts.</p>
+  <h3>Out of Scope</h3>
+  <ul>
+    <li>Automatic legal or financial decisions.</li>
+    <li>Fully autonomous complaint resolution.</li>
+    <li>Production-grade identity management and access control.</li>
+    <li>Guaranteed interpretation of sarcasm, mixed languages, or highly ambiguous text.</li>
+  </ul>
+  <div class="page-number">9</div>
+</section>
+
+<section class="page">
+  <h2>4. Literature and Background Study</h2>
+  <p>Text classification is a common NLP task in which a document is assigned one or more labels. Traditional approaches use manually designed features or statistical representations such as bag-of-words and TF-IDF. These representations are computationally efficient and work well when the problem has a sufficient number of labelled examples.</p>
+  <h3>Natural Language Processing</h3>
+  <p>NLP combines linguistics and computing to enable software to process written or spoken language. Typical NLP tasks include tokenization, normalization, part-of-speech tagging, named entity recognition, sentiment analysis, summarization, and classification.</p>
+  <h3>Text Classification in Customer Support</h3>
+  <p>Customer support systems commonly classify messages into billing, delivery, account, technical, payment, and service categories. Classification can be used for routing, reporting, search, prioritization, and identifying frequent sources of dissatisfaction.</p>
+  <h3>Why Classical Machine Learning?</h3>
+  <p>Classical models are appropriate for this academic project because they are fast to train, require fewer computational resources, and are easier to explain during a viva. TF-IDF features also allow the system to show important evidence terms associated with a predicted category.</p>
+  <h3>Research Gap Addressed</h3>
+  <p>The project connects the theory of NLP with a complete working application. Instead of stopping at model training, it includes preprocessing, saved artifacts, inference functions, APIs, dashboards, testing, and documentation.</p>
+  <div class="page-number">10</div>
+</section>
+
+<section class="page">
+  <h2>5. Tools and Technologies</h2>
+  <table><tr><th>Technology</th><th>Purpose in the Project</th></tr>
+    <tr><td>Python</td><td>Core programming language for preprocessing, training, inference, APIs, and testing.</td></tr>
+    <tr><td>Pandas</td><td>Loading, cleaning, filtering, and analyzing tabular complaint data.</td></tr>
+    <tr><td>NumPy</td><td>Numerical operations used by the machine learning workflow.</td></tr>
+    <tr><td>NLTK</td><td>Stop words, token-related processing, lemmatization, and sentiment corpus support.</td></tr>
+    <tr><td>scikit-learn</td><td>TF-IDF vectorization, classifiers, train-test split, and evaluation metrics.</td></tr>
+    <tr><td>Joblib</td><td>Saving and loading trained model and vectorizer artifacts.</td></tr>
+    <tr><td>Streamlit</td><td>Simple academic interface for interactive complaint analysis.</td></tr>
+    <tr><td>FastAPI</td><td>Backend service exposing health, analysis, dashboard, and retraining endpoints.</td></tr>
+    <tr><td>React and Vite</td><td>Modern frontend dashboard and development server.</td></tr>
+    <tr><td>HTML and CSS</td><td>Interface layout, styling, and this printable report.</td></tr>
+  </table>
+  <h3>Minimum System Requirements</h3>
+  <ul>
+    <li>Windows, Linux, or macOS computer.</li>
+    <li>Python 3.10 or later.</li>
+    <li>At least 4 GB RAM for normal project execution.</li>
+    <li>Node.js and npm for the React interface.</li>
+    <li>Internet connection during first-time package or corpus setup.</li>
+  </ul>
+  <div class="page-number">11</div>
+</section>
+
+<section class="page">
+  <h2>6. Dataset and Data Preparation</h2>
+  <h3>Dataset</h3>
+  <p>The main training data is based on consumer complaint narratives from the Consumer Financial Protection Bureau. The local working dataset contains approximately 50,502 complaint records and three selected categories: Credit Reporting or Other Personal Consumer Reports, Debt Collection, and Mortgage.</p>
+  <h3>Data Preparation Steps</h3>
+  <ol>
+    <li>Load the CSV file using Pandas.</li>
+    <li>Identify the narrative text column and target category column.</li>
+    <li>Remove rows with missing complaint narratives or labels.</li>
+    <li>Normalize the text using the shared preprocessing function.</li>
+    <li>Separate the input feature column from the target label.</li>
+    <li>Split the data into training and testing subsets.</li>
+    <li>Fit the TF-IDF vectorizer only on training data.</li>
+    <li>Transform both training and testing text using the fitted vectorizer.</li>
+  </ol>
+  <h3>Data Quality Considerations</h3>
+  <p>Real complaint data may contain personally identifiable information, redacted values, duplicate narratives, abbreviations, and inconsistent writing styles. The project therefore avoids committing large raw datasets to the repository and uses preprocessing to reduce noise. In an actual deployment, data privacy controls and secure storage would be required.</p>
+  <div class="box"><strong>Important:</strong> Dataset quality strongly affects the model. A model trained on incomplete or biased labels may produce confident but incorrect predictions.</div>
+  <div class="page-number">12</div>
+</section>
+
+<section class="page">
+  <h2>7. System Architecture and Design</h2>
+  <div class="diagram">
+    <div class="flow">
+      <div class="node">Customer Complaint Text</div><div class="arrow">↓</div>
+      <div class="node">Preprocessing and Normalization</div><div class="arrow">↓</div>
+      <div class="node">TF-IDF Feature Extraction</div><div class="arrow">↓</div>
+      <div class="node">Category and Sentiment Models</div><div class="arrow">↓</div>
+      <div class="node">Priority and Department Rules</div><div class="arrow">↓</div>
+      <div class="node">Structured Result and Dashboard</div>
+    </div>
+  </div>
+  <h3>Major Components</h3>
+  <table><tr><th>Component</th><th>Responsibility</th></tr>
+    <tr><td>Preprocessing layer</td><td>Converts raw text into consistent normalized text.</td></tr>
+    <tr><td>Category classifier</td><td>Predicts the complaint category using a saved Linear SVC model.</td></tr>
+    <tr><td>Sentiment analyzer</td><td>Predicts sentiment using a saved model or fallback indicators.</td></tr>
+    <tr><td>Priority module</td><td>Detects urgency words and assigns a priority level.</td></tr>
+    <tr><td>Department module</td><td>Maps category labels to the responsible support team.</td></tr>
+    <tr><td>API layer</td><td>Provides reusable endpoints for analysis and dashboard data.</td></tr>
+    <tr><td>Frontend layer</td><td>Presents results, filters, analytics, and evidence in a usable interface.</td></tr>
+  </table>
+  <div class="page-number">13</div>
+</section>
+
+<section class="page">
+  <h2>8. NLP Methodology</h2>
+  <h3>Text Preprocessing</h3>
+  <p>The preprocessing module converts text to lowercase, removes URLs and punctuation, normalizes whitespace, removes stop words, filters very short tokens, and applies lemmatization. The same function is used during model training and application inference to prevent differences in feature generation.</p>
+  <h3>TF-IDF Representation</h3>
+  <p>Term Frequency-Inverse Document Frequency represents the importance of a term in a document relative to the complete collection. Unigrams capture individual words, while bigrams capture useful phrases such as “credit report” or “payment issue”.</p>
+  <h3>Category Classification</h3>
+  <p>The category pipeline uses a Linear SVC classifier with balanced class weighting. The classifier is appropriate for sparse, high-dimensional TF-IDF features and performs efficiently on text data.</p>
+  <h3>Sentiment Analysis</h3>
+  <p>The sentiment component uses Logistic Regression with TF-IDF features when the saved artifacts are available. If they are not available, a transparent fallback looks for positive and negative indicators. This fallback keeps the application usable, but it should not be treated as a replacement for complaint-specific training data.</p>
+  <h3>Explainability</h3>
+  <p>The system exposes important category evidence terms from the TF-IDF representation. This helps a user understand which words or phrases influenced the output and supports more responsible human verification.</p>
+  <div class="page-number">14</div>
+</section>
+
+<section class="page">
+  <h2>9. Algorithms and Mathematical Concepts</h2>
+  <h3>TF-IDF</h3>
+  <p>For a term t in document d, TF-IDF can be represented as:</p>
+  <div class="box center"><strong>TF-IDF(t,d) = TF(t,d) × log(N / DF(t))</strong></div>
+  <p>Here, TF(t,d) is the frequency of term t in document d, N is the total number of documents, and DF(t) is the number of documents containing the term. Common words receive lower importance, while terms that help distinguish categories receive higher importance.</p>
+  <h3>Linear Support Vector Classifier</h3>
+  <p>Linear SVC attempts to find a separating hyperplane between classes. For text classification, the input is a sparse vector of TF-IDF values. The model is effective because many text categories can be separated using weighted combinations of terms and phrases.</p>
+  <h3>Evaluation Metrics</h3>
+  <table><tr><th>Metric</th><th>Meaning</th></tr>
+    <tr><td>Accuracy</td><td>Fraction of total predictions that are correct.</td></tr>
+    <tr><td>Precision</td><td>Of the items predicted as a class, how many are actually that class.</td></tr>
+    <tr><td>Recall</td><td>Of all actual items in a class, how many were found.</td></tr>
+    <tr><td>F1-score</td><td>Harmonic mean of precision and recall.</td></tr>
+  </table>
+  <p>These metrics are considered together because accuracy alone can hide poor performance on smaller classes.</p>
+  <div class="page-number">15</div>
+</section>
+
+<section class="page">
+  <h2>10. Implementation Details</h2>
+  <h3>Repository Modules</h3>
+  <table><tr><th>File / Folder</th><th>Description</th></tr>
+    <tr><td>app.py</td><td>Streamlit application for direct interactive analysis.</td></tr>
+    <tr><td>api/main.py</td><td>FastAPI application and REST endpoints.</td></tr>
+    <tr><td>src/preprocessing.py</td><td>Common text normalization functions.</td></tr>
+    <tr><td>src/classifier.py</td><td>Category model loading, prediction, and evidence extraction.</td></tr>
+    <tr><td>src/sentiment.py</td><td>Model-based and fallback sentiment analysis.</td></tr>
+    <tr><td>src/priority.py</td><td>Priority calculation from transparent urgency rules.</td></tr>
+    <tr><td>src/department.py</td><td>Category-to-department recommendation mapping.</td></tr>
+    <tr><td>train_model.py</td><td>Category model training and evaluation artifact generation.</td></tr>
+    <tr><td>train_sentiment.py</td><td>Sentiment model training and saving.</td></tr>
+    <tr><td>models/</td><td>Saved vectorizers, classifiers, and evaluation metrics.</td></tr>
+    <tr><td>tests/</td><td>Automated pipeline tests for key behavior.</td></tr>
+  </table>
+  <h3>Saved Model Artifacts</h3>
+  <p>Using Joblib, the trained vectorizers and classifiers are saved to the models directory. This allows the application to start quickly and perform predictions without repeating the complete training process.</p>
+  <div class="page-number">16</div>
+</section>
+
+<section class="page">
+  <h2>11. Application Interfaces and Features</h2>
+  <h3>Streamlit Interface</h3>
+  <p>The Streamlit application provides a simple academic interface where a user can enter a complaint and view the predicted category, sentiment, priority, and department recommendation.</p>
+  <div class="placeholder">Insert Screenshot 1: Streamlit complaint analysis screen</div>
+  <h3>React and FastAPI Interface</h3>
+  <p>The premium interface uses React and Vite on the frontend and FastAPI on the backend. It provides a more polished dashboard experience with summary cards, category filters, search, analytics, confusion matrix visualization, recent complaint records, and export support.</p>
+  <div class="placeholder">Insert Screenshot 2: React dashboard overview</div>
+  <h3>API Endpoints</h3>
+  <ul>
+    <li><strong>GET /api/health:</strong> checks whether the service and model artifacts are ready.</li>
+    <li><strong>POST /api/analyze:</strong> analyzes one complaint text.</li>
+    <li><strong>GET /api/dashboard:</strong> returns complaint records and analytics.</li>
+    <li><strong>POST /api/retrain:</strong> validates uploaded data and retrains supported models.</li>
+  </ul>
+  <div class="page-number">17</div>
+</section>
+
+<section class="page">
+  <h2>12. Testing and Validation</h2>
+  <h3>Testing Approach</h3>
+  <p>Testing was performed at multiple levels. Syntax validation checks whether Python files compile. Unit and pipeline tests check preprocessing, classification, sentiment, priority, and department behavior. API tests verify that the service starts and returns successful responses. Frontend build validation checks that the React application bundles successfully.</p>
+  <table><tr><th>Validation</th><th>Expected Result</th><th>Status</th></tr>
+    <tr><td>Python compilation</td><td>No syntax errors in API, source, and training files.</td><td>Passed</td></tr>
+    <tr><td>Pipeline tests</td><td>All automated tests pass.</td><td>5 passed</td></tr>
+    <tr><td>API health request</td><td>HTTP 200 and model readiness response.</td><td>Passed</td></tr>
+    <tr><td>Complaint analysis request</td><td>Structured category and sentiment response.</td><td>Passed</td></tr>
+    <tr><td>Dashboard request</td><td>Rows, categories, and analytics returned.</td><td>Passed</td></tr>
+    <tr><td>Frontend build</td><td>Vite production build completes.</td><td>Passed</td></tr>
+  </table>
+  <h3>Example Test Input</h3>
+  <div class="code">I have repeatedly tried to correct an error in my credit report, but the issue is still unresolved and the company has not responded.</div>
+  <p>The expected behavior is a category related to credit reporting, a negative sentiment indication, a suitable priority level, and a department recommendation related to credit or customer support.</p>
+  <div class="page-number">18</div>
+</section>
+
+<section class="page">
+  <h2>13. Results and Discussion</h2>
+  <h3>Category Model Results</h3>
+  <table><tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Dataset size</td><td>Approximately 50,502 complaint records</td></tr>
+    <tr><td>Number of selected categories</td><td>3</td></tr>
+    <tr><td>Accuracy</td><td>96.32%</td></tr>
+    <tr><td>Macro Precision</td><td>92.39%</td></tr>
+    <tr><td>Macro Recall</td><td>94.25%</td></tr>
+    <tr><td>Macro F1-score</td><td>93.29%</td></tr>
+  </table>
+  <h3>Sentiment Model Results</h3>
+  <p>The current sentiment model achieves approximately 75.00% accuracy and 74.97% macro F1-score on its baseline evaluation. Since the baseline data is general Twitter sentiment data, these results should be interpreted carefully when applying the model to customer complaints.</p>
+  <h3>Discussion</h3>
+  <p>The strong category performance indicates that the selected complaint categories contain useful vocabulary patterns. Terms associated with mortgage, collection, and credit reporting issues allow the Linear SVC model to separate many examples effectively.</p>
+  <p>However, classification confidence should not be treated as absolute certainty. Complaints that contain multiple issues, unusual vocabulary, or insufficient context may require human review. The dashboard therefore presents the model as decision support rather than an unquestionable authority.</p>
+  <div class="placeholder">Insert Screenshot 3: Confusion matrix or analytics panel</div>
+  <div class="page-number">19</div>
+</section>
+
+<section class="page">
+  <h2>14. Conclusion, Limitations and Future Scope</h2>
+  <h3>Conclusion</h3>
+  <p>The Intelligent Customer Complaint Analyzer demonstrates a complete, practical NLP workflow. It converts unstructured complaint text into useful structured information through preprocessing, TF-IDF representation, classification, sentiment analysis, priority estimation, and department mapping.</p>
+  <p>The project successfully connects machine learning theory with a usable application. The implementation is modular, testable, explainable, and suitable for an academic mini-project demonstration.</p>
+  <h3>Limitations</h3>
+  <ul>
+    <li>The sentiment baseline is not trained on complaint-specific labels.</li>
+    <li>Priority estimation is rule-based and has not been validated as a separate prediction model.</li>
+    <li>The dataset contains selected categories and may not represent every customer support domain.</li>
+    <li>Predictions can be affected by ambiguous, multilingual, very short, or heavily misspelled text.</li>
+    <li>Public deployment would require authentication, privacy controls, rate limiting, and monitoring.</li>
+  </ul>
+  <h3>Future Scope</h3>
+  <ol>
+    <li>Create a complaint-specific sentiment annotation dataset.</li>
+    <li>Add model versioning, rollback, and comparison before retraining.</li>
+    <li>Train a validated priority model using historical resolution data.</li>
+    <li>Add multilingual support and better handling of mixed-language complaints.</li>
+    <li>Integrate secure databases, authentication, audit logs, and cloud deployment.</li>
+  </ol>
+  <h3>References</h3>
+  <ol>
+    <li>Consumer Financial Protection Bureau, Consumer Complaint Database.</li>
+    <li>Bird, S., Klein, E., and Loper, E., <em>Natural Language Processing with Python</em>.</li>
+    <li>scikit-learn and NLTK official documentation.</li>
+    <li>FastAPI, Streamlit, React, and Vite official documentation.</li>
+  </ol>
+  <div class="page-number">20</div>
+</section>
+
+</body>
+</html>
