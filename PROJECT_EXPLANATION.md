@@ -49,9 +49,9 @@ The project also preserves the idea of comparing multiple models during evaluati
 
 ## How sentiment works
 
-The project performs sentiment analysis using a simple keyword-based method. Words such as "charged", "fraud", "blocked", "error", and "refund" contribute to a negative sentiment score. Helpful or positive words such as "resolved", "supportive", and "thanks" increase the positive score.
+The project uses a separately trained TF-IDF + Logistic Regression sentiment classifier when the saved sentiment artifacts are available. It is trained on the labeled NLTK Twitter Samples corpus. The complaint analyzer also keeps a transparent keyword indicator layer: words such as "charged", "fraud", "blocked", "error", and "refund" are displayed as supporting evidence.
 
-This is not a large transformer model, but it is lightweight, explainable, and appropriate for an academic project.
+This is not a large transformer model, but it is lightweight, explainable, and appropriate for an academic project. Because the sentiment training corpus is general social text rather than complaint text, its score should be reported as a baseline and improved later with complaint-specific labels.
 
 ## How priority works
 
