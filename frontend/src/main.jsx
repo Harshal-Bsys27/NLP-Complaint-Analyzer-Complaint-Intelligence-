@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ClipboardCheck, FileText, Gauge, LoaderCircle, MessageSquareText, Network, ShieldCheck, Sparkles, Target, TrendingUp, TriangleAlert } from 'lucide-react';
+import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ClipboardCheck, FileText, Gauge, LoaderCircle, Maximize2, MessageSquareText, Minimize2, Network, ShieldCheck, Sparkles, Target, TrendingUp, TriangleAlert } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import './styles.css';
 
@@ -21,6 +21,7 @@ function App() {
   const [error, setError] = useState('');
   const [dashboard, setDashboard] = useState(null);
   const [health, setHealth] = useState(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     fetch(`${API}/api/health`).then((response) => response.json()).then(setHealth).catch(() => setHealth({ status: 'offline', model_ready: false }));
@@ -29,6 +30,21 @@ function App() {
   useEffect(() => {
     if (page === 'analytics') fetch(`${API}/api/dashboard`).then((response) => response.json()).then(setDashboard).catch(() => setDashboard(null));
   }, [page]);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (fullscreenError) {
+      setError(`Fullscreen mode is unavailable: ${fullscreenError.message}`);
+    }
+  };
 
   const analyze = async () => {
     setError('');
@@ -55,7 +71,7 @@ function App() {
       <div className="side-footer"><div className="side-label">System</div><div className="system-state"><span className={health?.status === 'ok' ? 'pulse online' : 'pulse'}></span>{health?.model_ready ? 'Model online' : 'Model unavailable'}</div><p>Classical NLP triage powered by TF-IDF and Linear SVM.</p></div>
     </aside>
     <main className="main-content">
-      <header className="topbar"><div className="topbar-brand"><div className="topbar-mark">CI</div><div><div className="topbar-product">Complaint <em>Intelligence</em></div><div className="topbar-subtitle">NLP resolution workspace <span>/</span> {page === 'analyzer' ? 'Analyzer' : 'Analytics'}</div></div></div><nav className="top-nav-links"><button className={page === 'analyzer' ? 'selected' : ''} onClick={() => setPage('analyzer')}><MessageSquareText size={14}/> Analyze</button><button className={page === 'analytics' ? 'selected' : ''} onClick={() => setPage('analytics')}><BarChart3 size={14}/> Review analytics</button></nav><div className="top-meta"><span className="status-pill"><span className="live-dot"></span> System online</span><span className="avatar">CI</span></div></header>
+      <header className="topbar"><div className="topbar-brand"><div className="topbar-mark">CI</div><div><div className="topbar-product">Complaint <em>Intelligence</em></div><div className="topbar-subtitle">NLP resolution workspace <span>/</span> {page === 'analyzer' ? 'Analyzer' : 'Analytics'}</div></div></div><nav className="top-nav-links"><button className={page === 'analyzer' ? 'selected' : ''} onClick={() => setPage('analyzer')}><MessageSquareText size={14}/> Analyze</button><button className={page === 'analytics' ? 'selected' : ''} onClick={() => setPage('analytics')}><BarChart3 size={14}/> Review analytics</button></nav><div className="top-actions"><div className="top-meta"><span className="status-pill"><span className="live-dot"></span> System online</span><span className="avatar">CI</span></div><button className="fullscreen-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'} title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>{isFullscreen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{isFullscreen ? 'Exit' : 'Fullscreen'}</span></button></div></header>
       {page === 'analyzer' ? <Analyzer text={text} setText={setText} sample={sample} selectSample={selectSample} result={result} history={history} busy={busy} error={error} analyze={analyze}/> : <Analytics dashboard={dashboard}/>} 
     </main>
   </div>;
@@ -79,13 +95,27 @@ function Analytics({ dashboard }) {
   const [categoryFilter, setCategoryFilter] = useState('');
   const [searchFilter, setSearchFilter] = useState('');
   const [filteredDashboard, setFilteredDashboard] = useState(dashboard);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   useEffect(() => { setFilteredDashboard(dashboard); }, [dashboard]);
-  useEffect(() => {
-    if (!categoryFilter && !searchFilter) return;
+  const loadDashboard = async (signal) => {
+    setIsRefreshing(true);
     const params = new URLSearchParams();
     if (categoryFilter) params.set('category', categoryFilter);
     if (searchFilter) params.set('search', searchFilter);
-    fetch(`${API}/api/dashboard?${params}`).then((response) => response.json()).then(setFilteredDashboard);
+    try {
+      const response = await fetch(`${API}/api/dashboard?${params}`, { signal });
+      if (!response.ok) throw new Error('Dashboard refresh failed.');
+      setFilteredDashboard(await response.json());
+    } catch (error) {
+      if (error.name !== 'AbortError') console.error(error);
+    } finally {
+      if (!signal?.aborted) setIsRefreshing(false);
+    }
+  };
+  useEffect(() => {
+    const controller = new AbortController();
+    loadDashboard(controller.signal);
+    return () => controller.abort();
   }, [categoryFilter, searchFilter]);
   const activeDashboard = filteredDashboard || {};
   const comparison = activeDashboard.comparison || [];
