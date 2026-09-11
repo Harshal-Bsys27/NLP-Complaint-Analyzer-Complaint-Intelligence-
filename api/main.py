@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from src.classifier import get_category_terms, predict_category
 from src.department import recommend_department
+from src.insights import calculate_risk_score, recommend_resolution
 from src.preprocessing import extract_keywords, preprocess_text
 from src.priority import estimate_priority, get_priority_indicators
 from src.sentiment import analyze_sentiment
@@ -40,6 +42,27 @@ app.add_middleware(
 
 class ComplaintRequest(BaseModel):
     text: str = Field(min_length=5, max_length=5000)
+
+
+class FeedbackRequest(BaseModel):
+    complaint_text: str = Field(min_length=5, max_length=5000)
+    predicted_category: str
+    corrected_category: str | None = None
+    predicted_priority: str
+    corrected_priority: str | None = None
+    helpful: bool
+
+
+@lru_cache(maxsize=1)
+def load_dashboard_data() -> pd.DataFrame:
+    dataset_path = ROOT / "data" / "complaints.csv"
+    if not dataset_path.exists():
+        return pd.DataFrame(columns=["complaint", "category"])
+    return (
+        pd.read_csv(dataset_path, usecols=["Consumer complaint narrative", "Product"])
+        .dropna()
+        .rename(columns={"Consumer complaint narrative": "complaint", "Product": "category"})
+    )
 
 
 def model_ready() -> bool:
@@ -89,7 +112,19 @@ def analyze(request: ComplaintRequest) -> dict[str, Any]:
         "keywords": extract_keywords(text),
         "category_terms": get_category_terms(category),
         "model_status": status,
+        "risk": calculate_risk_score(priority, sentiment, confidence),
+        "recommendation": recommend_resolution(category, priority, sentiment),
     }
+
+
+@app.post("/api/feedback")
+def feedback(request: FeedbackRequest) -> dict[str, str]:
+    """Store human review feedback as JSONL for future model improvement."""
+    feedback_path = ROOT / "data" / "feedback.jsonl"
+    feedback_path.parent.mkdir(exist_ok=True)
+    with feedback_path.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(request.model_dump()) + "\n")
+    return {"status": "recorded"}
 
 
 @app.get("/api/dashboard")
@@ -98,11 +133,9 @@ def dashboard(category: str | None = None, search: str | None = None) -> dict[st
     comparison_path = ROOT / "models" / "model_comparison.json"
     metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else None
     comparison = json.loads(comparison_path.read_text(encoding="utf-8")) if comparison_path.exists() else []
-    dataset_path = ROOT / "data" / "complaints.csv"
     overview = {"total": 0, "categories": [], "sentiment": [], "priority": [], "records": []}
-    if dataset_path.exists():
-        data = pd.read_csv(dataset_path, usecols=["Consumer complaint narrative", "Product"])
-        data = data.dropna().rename(columns={"Consumer complaint narrative": "complaint", "Product": "category"})
+    data = load_dashboard_data().copy()
+    if not data.empty:
         if category:
             data = data[data["category"].astype(str) == category]
         if search:
