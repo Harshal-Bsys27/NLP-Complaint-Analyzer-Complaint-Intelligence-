@@ -363,25 +363,11 @@ flowchart TD
 
 ## 8.1 Source Code Organization
 
-The source code is divided into separate modules so that each responsibility can be developed, tested, and explained independently. The main files used in the project are:
+The source code is divided into modules so that preprocessing, prediction, business rules, APIs, and interfaces can be maintained independently. The main files are `app.py` for Streamlit, `api/main.py` for FastAPI, `src/preprocessing.py` for text cleaning, `src/classifier.py` for category prediction, `src/sentiment.py` for sentiment, `src/priority.py` for urgency, and `src/department.py` for routing. The training scripts save model artifacts in `models/`, while automated checks are maintained in `tests/`.
 
-| File or Folder | Purpose |
-|---|---|
-| `app.py` | Runs the Streamlit interface for complaint analysis. |
-| `api/main.py` | Provides FastAPI endpoints for health checks, analysis, dashboard data, and retraining. |
-| `src/preprocessing.py` | Cleans, normalizes, tokenizes, and lemmatizes complaint text. |
-| `src/classifier.py` | Loads the category model, predicts complaint classes, and extracts evidence terms. |
-| `src/sentiment.py` | Loads the sentiment model and returns sentiment and confidence information. |
-| `src/priority.py` | Estimates complaint urgency using transparent keyword rules. |
-| `src/department.py` | Maps complaint categories to recommended departments. |
-| `train_model.py` | Trains and evaluates the complaint category classifier. |
-| `train_sentiment.py` | Trains and saves the sentiment analysis model. |
-| `models/` | Stores trained models, vectorizers, and evaluation metrics. |
-| `tests/` | Contains automated tests for the main processing pipeline. |
+## 8.2 Representative Source Code
 
-## 8.2 Text Preprocessing Code
-
-The preprocessing module ensures that training text and user input are handled in the same way. It converts text to lowercase, removes unnecessary characters and URLs, removes stop words, and applies lemmatization. Consistent preprocessing is important because the model can only work correctly when prediction text uses the same format as training text.
+The same preprocessing function is used during training and prediction. It converts text to lowercase, removes URLs and symbols, removes stop words, and applies lemmatization.
 
 ```python
 def preprocess_text(text):
@@ -397,9 +383,7 @@ def preprocess_text(text):
     return " ".join(tokens)
 ```
 
-## 8.3 Category Classification Code
-
-The classifier loads the saved TF-IDF vectorizer and Linear SVC model. The cleaned complaint is transformed into the numerical representation expected by the model, and the trained classifier predicts the most suitable category.
+The classifier then transforms the cleaned text using the saved TF-IDF vectorizer and predicts the complaint category.
 
 ```python
 def predict_category(text):
@@ -411,46 +395,9 @@ def predict_category(text):
     return category, confidence
 ```
 
-## 8.4 Sentiment, Priority, and Department Code
+## 8.3 API and Result Integration
 
-The system combines model-based sentiment analysis with transparent rule-based processing. Sentiment is predicted using the saved Logistic Regression model when available. Priority is calculated using urgency indicators, and the predicted category is passed to the department mapping function.
-
-```python
-sentiment_result = analyze_sentiment(complaint_text)
-priority_result = calculate_priority(complaint_text)
-department_result = get_department(category)
-
-result = {
-    "category": category,
-    "sentiment": sentiment_result["label"],
-    "priority": priority_result["level"],
-    "department": department_result,
-    "confidence": confidence,
-}
-```
-
-## 8.5 Training Code
-
-During training, the dataset is divided into training and testing portions. The TF-IDF vectorizer learns the vocabulary from the training data, and the Linear SVC model learns the relationship between text features and complaint categories. After evaluation, the vectorizer, classifier, and metric files are saved in the `models/` directory.
-
-```python
-vectorizer = TfidfVectorizer(
-    max_features=10000,
-    ngram_range=(1, 2),
-    min_df=2,
-)
-
-train_features = vectorizer.fit_transform(train_text)
-test_features = vectorizer.transform(test_text)
-
-classifier = LinearSVC(class_weight="balanced", max_iter=5000)
-classifier.fit(train_features, train_labels)
-predictions = classifier.predict(test_features)
-```
-
-## 8.6 API Endpoint Code
-
-The FastAPI backend exposes the trained functionality to the React frontend. The analysis endpoint accepts complaint text and returns a JSON response containing the prediction results.
+The API sends the complaint through sentiment, priority, department, risk, and recommendation logic, then returns one structured JSON response to the frontend. Training scripts create the TF-IDF vectorizer and Linear SVC artifacts used by the prediction module.
 
 ```python
 @app.post("/api/analyze")
@@ -458,26 +405,9 @@ def analyze(request: AnalyzeRequest):
     return analyze_complaint(request.text)
 ```
 
-## 8.7 Source Code Summary
+## 8.4 Source Code Summary
 
-The source code is organized into independent modules to make the application easy to understand, test, and maintain. The preprocessing module prepares complaint text, the classification module predicts the complaint category, and the sentiment module analyzes the emotional tone. The priority and department modules add operational recommendations to the machine learning output.
-
-The training scripts are responsible for preparing the dataset, creating TF-IDF features, training the classifiers, evaluating their performance, and saving the trained artifacts. During application execution, the saved models are loaded and used for prediction without repeating the training process.
-
-The FastAPI backend connects the machine learning modules with the frontend. It receives complaint text through an API request, passes it through the analysis pipeline, and returns the result in structured JSON format. The Streamlit and React interfaces display this result in a user-friendly form.
-
-The major source-code modules are summarized below:
-
-| Module | Function |
-|---|---|
-| Preprocessing | Cleans and normalizes complaint text. |
-| Classification | Predicts complaint category and confidence. |
-| Sentiment | Identifies the emotional tone of the complaint. |
-| Priority | Estimates urgency using complaint indicators. |
-| Department | Recommends the responsible department. |
-| Training | Trains, evaluates, and saves machine learning models. |
-| API | Provides backend services for the application. |
-| Frontend | Displays complaint analysis and dashboard information. |
+The complete implementation follows this sequence: preprocess text, generate TF-IDF features, predict the category, analyze sentiment, estimate priority, recommend a department, calculate risk, and return the final result through the application interface. The modular structure makes the project easier to test, explain, and extend.
 
 ---
 
@@ -485,90 +415,65 @@ The major source-code modules are summarized below:
 
 ## 9.1 Output Overview
 
-The system produces a structured output that helps a support employee understand the complaint quickly. The output contains the following information:
+The system produces a concise structured result containing category, sentiment, priority, department, confidence, evidence terms, risk score, and recommended action.
 
 ## 9.2 Complaint Category
 
-The category represents the main subject of the complaint. In the current trained model, the supported categories are:
-
-- Credit Reporting or Other Personal Consumer Reports
-- Debt Collection
-- Mortgage
-
-The category prediction is generated by the Linear SVC classifier trained on TF-IDF features.
+The category represents the main subject of the complaint. The current model supports Credit Reporting or Other Personal Consumer Reports, Debt Collection, and Mortgage. The prediction is generated by the Linear SVC classifier.
 
 ## 9.3 Sentiment
 
-The sentiment field represents the emotional tone detected in the complaint. A complaint can be identified as positive, negative, or neutral depending on the available sentiment model and its learned language patterns. Negative sentiment is common in complaint text, but the sentiment value still helps compare the intensity and tone of different records.
+The sentiment field represents the emotional tone of the complaint as positive, negative, or neutral. It helps identify dissatisfaction and compare complaint records.
 
 ## 9.4 Priority
 
-Priority indicates how urgently the complaint should be reviewed:
-
-- **High:** The complaint contains strong urgency indicators such as fraud, financial loss, threats, legal escalation, account blockage, or repeated unresolved failure.
-- **Medium:** The complaint describes a meaningful service problem that requires attention but does not show immediate danger or severe loss.
-- **Low:** The complaint is informational, general, or does not contain strong urgency indicators.
+Priority indicates urgency. High priority represents serious indicators such as fraud, financial loss, threats, legal escalation, or account blockage. Medium represents a meaningful service problem, while Low represents a general or less urgent complaint.
 
 ## 9.5 Department Recommendation
 
-The department recommendation is generated from the predicted category. It helps direct the complaint to a suitable team and reduces unnecessary forwarding between departments.
+The department recommendation is generated from the predicted category and helps reduce unnecessary forwarding.
 
 ## 9.6 Confidence and Evidence
 
-The system provides a confidence-related value and evidence terms where available. Evidence terms are important words or phrases that are associated with the predicted category. They do not replace human judgment, but they make the prediction easier to inspect and explain.
+Confidence and evidence terms show the strength of the prediction and the words associated with the selected category. They support human verification.
 
 ## 9.7 Example Output
 
-For an input complaint such as:
+For example, an input complaint such as:
 
 > I have contacted the company several times because my credit report contains an incorrect entry, but the issue has still not been corrected.
 
-The system may produce an output similar to:
+The system may identify it as a credit reporting complaint, assign negative sentiment and medium priority, recommend Credit & Reporting Support, and show evidence terms such as `credit`, `report`, and `incorrect`.
 
-| Field | Example Result |
-|---|---|
-| Category | Credit Reporting or Other Personal Consumer Reports |
-| Sentiment | Negative |
-| Priority | Medium |
-| Recommended Department | Credit Reporting Support |
-| Confidence | Model-generated confidence value |
-| Evidence Terms | credit, report, incorrect, corrected |
-
-The exact result depends on the saved model artifacts and the input text. The output is intended to support a human decision rather than make an automatic final decision.
+The exact result depends on the saved model artifacts and input text. The output supports human decision-making and does not replace final review.
 
 ## 9.8 User Interface Output
 
-The Streamlit interface displays the analysis in a simple form suitable for demonstration. The React + FastAPI interface presents the same analysis through a premium dashboard with summary cards, category filters, search, analytics, recent complaint records, evidence terms, and export support. The API also provides health and dashboard endpoints so that the frontend and backend remain separate and reusable.
+The Streamlit interface displays the analysis simply. The React + FastAPI interface presents the same result through summary cards, filters, search, analytics, recent records, evidence terms, risk, recommendations, and export support.
 
 ## 9.9 System Screenshots
 
-The following screenshots demonstrate the working output of the Intelligent Customer Complaint Analyzer. Screenshots should be captured after starting the application and should show the complete browser window or application panel clearly. Personal information, private dataset values, terminal paths, and unnecessary browser tabs should not be visible in the screenshots.
+The following screenshots demonstrate the working output. Capture them after starting the application and hide private information, terminal paths, and unnecessary browser tabs.
 
 ### Figure 9.1: Complaint Analysis Input and Result
 
-Insert a screenshot of the complaint analysis screen showing the entered complaint and the generated results. The screenshot should clearly show the complaint text, predicted category, sentiment, priority, recommended department, confidence value, and evidence terms.
-
-**Placement:** Place this screenshot immediately after Section 9.8 as the first output screenshot.
+Show the entered complaint, category, sentiment, priority, department, confidence, risk score, and recommended action.
 
 *Insert Screenshot 1 here: Streamlit or React complaint analysis result screen.*
 
 ### Figure 9.2: Main Dashboard
 
-Insert a screenshot of the React dashboard showing the main interface. The screenshot should include the navigation bar, summary cards, category information, complaint search or filter controls, and the recent complaint records section.
-
-**Placement:** Place this screenshot below Figure 9.1 in the System Screenshots subsection.
+Show the navbar, summary cards, category filter, search control, and recent complaint records.
 
 *Insert Screenshot 2 here: React + FastAPI dashboard overview.*
 
 ### Figure 9.3: Analytics and Visualization
 
-Insert a screenshot of the analytics portion of the dashboard showing category distribution, sentiment information, performance metrics, or the confusion matrix. This screenshot should demonstrate that the system supports analysis beyond a single complaint prediction.
-
-**Placement:** Place this screenshot below Figure 9.2 as the final screenshot in the Output section.
+Show category distribution, sentiment information, evaluation metrics, or the confusion matrix.
 
 *Insert Screenshot 3 here: Dashboard analytics, metrics, or confusion matrix.*
 
-These figures provide visual evidence that the application accepts complaint text, processes it through the NLP pipeline, and displays the resulting classification and analytics in a usable interface.
+These figures provide evidence that the application processes complaint text and displays classification and analytics results.
 
 ---
 

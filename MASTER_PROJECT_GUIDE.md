@@ -46,6 +46,9 @@ The project intentionally uses explainable NLP and classical machine learning ra
 - JSON dashboard export
 - Confusion matrix data and visual frontend matrix
 - TF-IDF category evidence terms
+- Transparent risk score and resolution recommendation
+- Human feedback capture through `/api/feedback`
+- Cached dashboard dataset for faster filtering and refresh
 - Validated CSV retraining endpoint
 - Saved evaluation artifacts
 - Deployment configuration for Render
@@ -497,7 +500,18 @@ Content-Type: application/json
 {"text": "A debt collector keeps contacting me about a debt I already paid."}
 ```
 
-Returns category, confidence, sentiment, priority, department, processed text, keywords, and category evidence terms.
+Returns category, confidence, sentiment, priority, department, processed text, keywords, category evidence terms, risk score, and resolution recommendation.
+
+### Analysis feedback
+
+```http
+POST /api/feedback
+Content-Type: application/json
+
+{"complaint_text": "...", "predicted_category": "Debt collection", "predicted_priority": "HIGH", "helpful": true}
+```
+
+Stores human review feedback locally in an ignored JSONL file for future model improvement.
 
 ### Dashboard
 

@@ -22,3 +22,6 @@ frontend/dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local human-review feedback
+data/feedback.jsonl
