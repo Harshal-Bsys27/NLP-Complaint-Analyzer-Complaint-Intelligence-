@@ -4,6 +4,29 @@ Complaint Intelligence is a full-stack NLP project for analyzing customer compla
 
 The project is designed for academic use, product demos, and practical experimentation. It supports both a simple Streamlit app and a polished React + FastAPI interface that exposes the same backend logic through a modern frontend.
 
+## Screenshots
+
+Add your screenshots here later for the dashboard, complaint analysis result, and model output views.
+
+```text
+[Dashboard Screenshot Placeholder]
+[Analysis Result Screenshot Placeholder]
+[Analytics / Insights Screenshot Placeholder]
+```
+
+You can replace these placeholders with images such as:
+
+- `docs/screenshots/dashboard.png`
+- `docs/screenshots/analysis-result.png`
+- `docs/screenshots/analytics.png`
+
+Example Markdown:
+
+```md
+![Dashboard Preview](docs/screenshots/dashboard.png)
+![Analysis Result](docs/screenshots/analysis-result.png)
+```
+
 ---
 
 ## 1. Project Overview
