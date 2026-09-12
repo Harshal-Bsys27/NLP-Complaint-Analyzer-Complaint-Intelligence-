@@ -1,218 +1,497 @@
-# Intelligent Customer Complaint Analyzer
+# Complaint Intelligence
 
-This project is an academic NLP mini-project for customer complaint analysis. It performs complaint classification, sentiment analysis, priority estimation, and department recommendation using classical NLP and machine learning techniques.
+Complaint Intelligence is a full-stack NLP project for analyzing customer complaints using classical machine learning and explainable text processing. It classifies complaint text into categories, estimates sentiment, identifies urgency, recommends the most suitable department, and surfaces a premium dashboard for monitoring complaint trends.
 
-## Problem Statement
+The project is designed for academic use, product demos, and practical experimentation. It supports both a simple Streamlit app and a polished React + FastAPI interface that exposes the same backend logic through a modern frontend.
 
-Organizations receive large numbers of complaints through support forms, emails, reviews, and other channels. Manually reading every complaint is time consuming and inconsistent. This project helps automate the first stage of complaint handling by analyzing the complaint text and assigning useful labels.
+---
 
-## Motivation
+## 1. Project Overview
 
-A complaint often contains critical information about billing, account access, product issues, delivery problems, or technical failures. A good NLP system can quickly route these complaints to the right team and help support staff prioritize urgent matters.
+Organizations receive a large volume of complaints across billing, credit reporting, debt collection, mortgage, servicing, and technical product issues. Reading every complaint manually is slow, inconsistent, and expensive.
 
-## Objectives
+This project automates the first layer of complaint handling by:
 
-- Classify customer complaints into relevant categories
-- Detect complaint sentiment
-- Estimate complaint urgency
-- Recommend the most appropriate department
-- Provide a lightweight user interface for demonstration
-- Keep the solution explainable for an academic viva
+- cleaning and standardizing the complaint text
+- extracting key complaint signals and keywords
+- predicting the complaint category
+- estimating sentiment
+- assigning a priority level
+- recommending a department or resolution path
+- presenting the output in a dashboard or demo UI
 
-## Features
+The system uses explainable NLP methods instead of opaque black-box deep learning models. This is useful for a student project, an internal support tool, and a clear academic explanation of the pipeline.
 
-- Text cleaning and normalization
-- Tokenization and lemmatization
-- Stop-word removal
-- TF-IDF vectorization with n-grams
-- Complaint category classification
-- Sentiment analysis using a lightweight explainable approach
-- Rule-based priority estimation
-- Department mapping based on category
-- Streamlit user interface
-- Evaluation metrics and simple analytics
+---
 
-## NLP Techniques
+## 2. Key Features
 
-This project preserves academic NLP concepts, including:
+### Core NLP features
 
-- text cleaning
-- tokenization
-- stop-word removal
-- lemmatization
-- normalization
-- TF-IDF
-- n-grams
-- text classification
+- text preprocessing and normalization
+- stop-word removal and lemmatization
+- TF-IDF vectorization with unigrams and bigrams
+- complaint category classification
 - sentiment analysis
-- evaluation using accuracy, precision, recall, F1-score, and confusion matrix
+- urgency/priority estimation
+- recommended department mapping
+- risk scoring and structured resolution suggestions
+- explainable keyword and category evidence output
 
-## System Architecture
+### Product features
 
-The final application follows a simple pipeline:
+- premium dark React dashboard
+- FastAPI backend with health and analysis endpoints
+- live complaint analysis form
+- dashboard filtering and summary views
+- JSON and CSV-ready evaluation outputs
+- human feedback capture endpoint for future improvement
+- retraining flow via uploaded CSV dataset
+- model readiness and metrics checks
 
-1. User enters complaint text
-2. Text is preprocessed
-3. Complaint category is predicted using TF-IDF + classifier
-4. Sentiment is estimated
-5. Priority is assigned using keyword-based urgency rules
-6. Department is recommended
-7. Results are displayed in the interface
+### Research / academic features
 
-## Dataset
+- model comparison workflow
+- confusion matrix and evaluation metrics
+- explainable output for viva and presentation
+- modular project structure for training and inference
+- separate sentiment model pipeline
 
-The original project is based on consumer complaint data from the Consumer Financial Protection Bureau (CFPB). The notebook references complaint narratives and product categories used for training and evaluation.
+---
 
-The dataset is not stored in this repository by default and must be added locally to run actual model training.
+## 3. Technical Stack
 
-## Methodology
+### Python
 
-- Load complaint narratives and labels
-- Clean complaint text
-- Transform text using TF-IDF
-- Split data into training and test sets
-- Train and compare selected models
-- Evaluate using standard metrics
-- Save the trained vectorizer and classifier
-- Load them in the Streamlit interface
+- Python 3.11+
+- pandas
+- numpy
+- scikit-learn
+- joblib
+- NLTK
+- FastAPI
+- Uvicorn
+- matplotlib
+- seaborn
+- streamlit
 
-## Model Comparison
+### Frontend
 
-The original notebook compared multiple classical models, including:
+- React
+- Vite
+- JavaScript / JSX
+- CSS styling
+- Recharts for dashboard visuals
+- Lucide icons
 
-- Linear SVC
-- Logistic Regression
-- Naive Bayes
-- Decision Tree
-- KNN
+### ML approach
 
-This final implementation keeps the classical ML approach and uses a Logistic Regression model for the main application because it is simple, explainable, and suitable for an academic project.
+The project primarily uses classical machine learning models:
 
-## Results
+- Linear SVM for complaint category prediction
+- TF-IDF for text feature extraction
+- Logistic Regression for sentiment classification
+- keyword-based priority logic
+- rule-based department and risk recommendation logic
 
-The project does not hard-code performance numbers. All metrics are generated from actual training when a dataset is available.
+This keeps the system transparent, easy to explain, and suitable for academic demonstration.
 
-The evaluation stage reports:
+---
 
-- Accuracy
-- Precision
-- Recall
+## 4. Project Structure
+
+```text
+NLP_Complaint_Analyzer/
+├── app.py                            # Streamlit demo interface
+├── train_model.py                   # Category model training and evaluation
+├── train_sentiment.py               # Sentiment training workflow
+├── evaluate_models.py               # Model comparison script
+├── requirements.txt                 # Python dependencies
+├── README.md                        # Project overview and setup guide
+├── MASTER_PROJECT_GUIDE.md          # Living technical source of truth
+├── PROJECT_EXPLANATION.md           # Viva/explanation document
+├── MINI_PROJECT_REPORT.md           # Academic report summary
+├── DEPLOYMENT.md                    # Local/public deployment notes
+├── render.yaml                      # Render deployment config
+├── LICENSE
+├── .gitignore
+├── api/
+│   ├── __init__.py
+│   └── main.py                      # FastAPI backend and endpoints
+├── frontend/
+│   ├── package.json                 # Vite + React app config
+│   ├── index.html
+│   ├── .env.example
+│   └── src/
+│       ├── main.jsx                 # Premium React app UI
+│       └── styles.css               # App styling and premium theme
+├── src/
+│   ├── __init__.py
+│   ├── classifier.py                # Category prediction + evidence terms
+│   ├── department.py                # Department recommendation mapping
+│   ├── preprocessing.py             # Text cleaning and keyword extraction
+│   ├── priority.py                  # Priority estimation
+│   ├── sentiment.py                 # Sentiment logic and model loading
+│   └── insights.py                  # Risk score + recommendation logic
+├── data/
+│   ├── complaints.csv               # Local CFPB complaint dataset
+│   ├── dataURL.txt                  # Original data source
+│   ├── sentiment_complaints_template.csv
+│   ├── sentiment_complaints.csv     # Optional complaint sentiment dataset
+│   └── feedback.jsonl               # Human-review feedback logging
+├── models/
+│   ├── complaint_classifier.joblib
+│   ├── tfidf_vectorizer.joblib
+│   ├── sentiment_model.joblib
+│   ├── sentiment_vectorizer.joblib
+│   ├── evaluation_metrics.json
+│   ├── model_comparison.json
+│   └── sentiment_metrics.json
+├── notebooks/
+│   └── customer-complaint-NLP-text-classification.ipynb
+├── tests/
+│   └── test_pipeline.py
+└── .venv/                           # local environment, not committed
+```
+
+---
+
+## 5. How It Works
+
+The project follows a simple end-to-end pipeline:
+
+1. A user enters a complaint narrative.
+2. The text is preprocessed using normalization, lowercase conversion, stop-word removal, and lemmatization.
+3. TF-IDF features are generated.
+4. The category model predicts the complaint type.
+5. The sentiment model estimates positive, negative, or neutral emotion.
+6. Priority rules determine the urgency level.
+7. The department mapping recommends the most suitable team.
+8. Risk and resolution recommendations are generated.
+9. Results are returned via both the Streamlit interface and the FastAPI API.
+
+---
+
+## 6. Dataset and Training Notes
+
+The main complaint dataset is based on Consumer Financial Protection Bureau (CFPB) complaint narratives and product labels. The repository expects a local data file in:
+
+```text
+data/complaints.csv
+```
+
+The project also supports a complaint-specific sentiment dataset in:
+
+```text
+data/sentiment_complaints.csv
+```
+
+This sentiment dataset is optional. If it is not present, the application uses the saved general sentiment model and falls back to keyword-based interpretation when needed.
+
+---
+
+## 7. Installation
+
+Clone the repository and create a virtual environment.
+
+### Windows PowerShell
+
+```powershell
+cd C:\path\to\NLP_Complaint_Analyzer
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Linux / macOS
+
+```bash
+cd /path/to/NLP_Complaint_Analyzer
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+If NLTK resources are missing, run:
+
+```bash
+python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4')"
+```
+
+---
+
+## 8. Running the Application
+
+### Option 1: Streamlit demo
+
+```bash
+streamlit run app.py
+```
+
+Then open the browser URL shown by Streamlit.
+
+### Option 2: Premium React + FastAPI dashboard
+
+Start the backend API in one terminal:
+
+```powershell
+cd C:\path\to\NLP_Complaint_Analyzer
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Then start the frontend in a second terminal:
+
+```powershell
+cd C:\path\to\NLP_Complaint_Analyzer\frontend
+npm install
+npm run dev
+```
+
+Open the local Vite address, usually:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 9. API Endpoints
+
+The FastAPI service exposes the following main endpoints.
+
+### Health check
+
+```http
+GET /api/health
+```
+
+Returns model readiness and sentiment model availability.
+
+### Complaint analysis
+
+```http
+POST /api/analyze
+```
+
+Request body:
+
+```json
+{
+  "text": "My credit report contains incorrect information and no one has fixed it yet."
+}
+```
+
+Example response:
+
+```json
+{
+  "category": "Credit Reporting Or Other Personal Consumer Reports",
+  "confidence": 0.86,
+  "sentiment": {
+    "label": "NEGATIVE",
+    "score": 0.79,
+    "confidence": 0.88,
+    "model_used": "saved_model"
+  },
+  "priority": "HIGH",
+  "department": "Credit Reporting",
+  "risk": {
+    "score": 67,
+    "level": "MEDIUM"
+  },
+  "recommendation": {
+    "action": "Review the disputed report entry and verify supporting account records."
+  }
+}
+```
+
+### Feedback capture
+
+```http
+POST /api/feedback
+```
+
+Stores a human-reviewed complaint record for future retraining or dataset improvement.
+
+### Dashboard summary
+
+```http
+GET /api/dashboard
+```
+
+Returns overview metrics, category distribution, sentiment counts, priority counts, and sample complaint records.
+
+### Retraining endpoint
+
+```http
+POST /api/retrain
+```
+
+Accepts a CSV file with complaint text and label columns and retrains the category model if the dataset satisfies the minimum requirements.
+
+---
+
+## 10. Model Training Workflow
+
+### Category model
+
+```bash
+python train_model.py
+```
+
+This script:
+
+- loads the complaint dataset
+- preprocesses the complaint narratives
+- splits the data into train/test sets
+- vectorizes the text using TF-IDF
+- trains the category classifier
+- evaluates the model with metrics
+- saves the trained model and vectorizer to the `models/` folder
+
+### Sentiment model
+
+```bash
+python train_sentiment.py
+```
+
+This trains a separate sentiment classifier using a sentiment dataset and saves the model artifacts.
+
+### Model comparison
+
+```bash
+python evaluate_models.py
+```
+
+This allows comparison among multiple classical models and writes metrics to the saved evaluation files.
+
+---
+
+## 11. Evaluation and Metrics
+
+The project evaluates severity and performance using standard metrics such as:
+
+- accuracy
+- precision
+- recall
 - F1-score
-- Classification report
-- Confusion matrix
+- confusion matrix
 
-## Screenshots
+The saved evaluation output is typically stored in:
 
-Add screenshots of the running Streamlit app after local execution.
+```text
+models/evaluation_metrics.json
+models/model_comparison.json
+```
 
-## Installation
+These metrics are used in both the demo app and the dashboard.
 
-1. Clone the repository.
-2. Open the project folder in a terminal.
-3. Create and activate a virtual environment if needed.
-4. Install dependencies:
+---
 
-   pip install -r requirements.txt
+## 12. Testing
 
-5. If NLTK data is not present, the project will download it automatically when the code runs. You can also do this manually:
-
-   python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4')"
-
-## How to Train
+The project includes focused tests for the text pipeline and core logic.
 
 Run:
 
-python train_model.py
+```bash
+pytest -q
+```
 
-This will:
+or, if using the repository environment:
 
-- load the dataset
-- clean complaint texts
-- train the model
-- evaluate performance
-- save the trained model and vectorizer
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pytest -q tests\test_pipeline.py
+```
 
-To train the separate sentiment classifier:
+---
 
-   python train_sentiment.py
+## 13. Deployment Notes
 
-It uses the labeled NLTK Twitter Samples corpus with TF-IDF and Logistic Regression. The complaint analyzer uses this saved sentiment model when available and falls back to transparent keyword indicators if the sentiment artifacts are missing.
+The project is prepared for local development and can be extended to deployment hosting.
 
-## How to Run the Application
+### Local deployment
 
-Start the app with:
+- backend: FastAPI via uvicorn
+- frontend: Vite React app
+- static model artifacts are loaded from the local `models/` directory
 
-streamlit run app.py
+### Render-style deployment
 
-Then open the local URL displayed in the terminal.
+A deployment configuration is included for static cloud deployment patterns. The project also provides a `render.yaml` setup to support a hosted frontend/backend workflow.
 
-## Premium React + FastAPI Interface
+For more detailed deployment steps, see:
 
-For the advanced frontend, run the API and frontend in separate terminals.
+- [DEPLOYMENT.md](DEPLOYMENT.md)
+- [MASTER_PROJECT_GUIDE.md](MASTER_PROJECT_GUIDE.md)
 
-API:
+---
 
-   .\\.venv\\Scripts\\Activate.ps1
-   python -m uvicorn api.main:app --reload --port 8000
+## 14. Design Philosophy
 
-Frontend:
+This project intentionally chooses transparency over complexity:
 
-   cd frontend
-   npm install
-   npm run dev
+- no hidden LLM call chain
+- no opaque prediction black box
+- explainable features and keyword signals
+- easy debugging and academic explanation
+- quick deployment and local testing
 
-Open `http://localhost:5173`. The React interface uses the same trained NLP model through FastAPI. See [DEPLOYMENT.md](DEPLOYMENT.md) for public hosting instructions.
+This makes it ideal for learning, demonstrating NLP workflows, and building a simple complaint-handling product without deep infrastructure complexity.
 
-## Project Structure
+---
 
-NLP_Complaint_Analyzer/
-├── app.py
-├── train_model.py
-├── README.md
-├── PROJECT_EXPLANATION.md
-├── requirements.txt
-├── src/
-│   ├── __init__.py
-│   ├── classifier.py
-│   ├── department.py
-│   ├── preprocessing.py
-│   ├── priority.py
-│   └── sentiment.py
-├── data/
-│   ├── raw/
-│   └── processed/
-├── models/
-├── plots/
-├── notebooks/
-├── tests/
-├── LICENSE
-├── .gitignore
-└── ...
+## 15. Current Status
 
-## Limitations
+The repository currently includes:
 
-- The project is academic and not designed for production deployment.
-- Sentiment is handled using a lightweight keyword-based method.
-- Priority is a transparent rule-based layer rather than a validated scientific model.
-- The full dataset is not included in the repository by default.
-- Performance depends on dataset quality and label consistency.
+- trained category model artifacts
+- trained sentiment model artifacts
+- premium dashboard interface
+- FastAPI analysis backend
+- feedback logging
+- dashboard analytics
+- retraining workflow
+- validation tests
 
-## Future Scope
+The system is ready for local demonstration and further extension with more complaint-specific sentiment labeling or production-grade deployment hardening.
 
-- Add a richer sentiment model with labeled data
-- Train a dedicated priority model on historical complaints
-- Improve department mapping logic
-- Expand analytics and model comparison charts
-- Add more robust documentation and project reporting
+---
 
-## References
+## 16. Future Improvements
+
+Potential next steps include:
+
+- complaint-specific sentiment dataset collection and retraining
+- priority model training from historical labels
+- better department routing rules
+- authentication and user access control for production deployment
+- rate limiting and request logging
+- more analytics charts and export features
+- stronger model monitoring and drift tracking
+- public deployment via Docker or cloud hosting
+
+---
+
+## 17. References
 
 - Consumer Financial Protection Bureau complaint data
-- NLP and classical ML concepts from academic coursework
-- TF-IDF and text classification source materials
+- Classical NLP and machine learning techniques
+- TF-IDF text classification methods
+- Explainable complaint routing and support systems
 
-This project is an academic NLP mini-project and is intended for learning, explanation, and demonstration rather than production deployment.
+---
 
-## Master Project Guide
+## 18. Project Documentation
 
-For the complete current architecture, training workflow, model results, API reference, deployment process, testing checklist, limitations, viva notes, and future update protocol, see [MASTER_PROJECT_GUIDE.md](MASTER_PROJECT_GUIDE.md).
+For the latest architecture, data details, API behavior, deployment notes, and project status, see:
+
+- [MASTER_PROJECT_GUIDE.md](MASTER_PROJECT_GUIDE.md)
+- [PROJECT_EXPLANATION.md](PROJECT_EXPLANATION.md)
+- [MINI_PROJECT_REPORT.md](MINI_PROJECT_REPORT.md)
+
+This repository is intended as an academic and practical demonstration of intelligent customer complaint analysis with a modern user interface and an explainable machine learning pipeline.
