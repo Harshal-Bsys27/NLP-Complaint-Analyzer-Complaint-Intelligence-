@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ClipboardCheck, FileText, Gauge, LoaderCircle, Maximize2, MessageSquareText, Minimize2, Network, ShieldCheck, Sparkles, Target, ThumbsDown, ThumbsUp, TrendingUp, TriangleAlert } from 'lucide-react';
+import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ClipboardCheck, FileText, Gauge, LoaderCircle, Maximize2, MessageSquareText, Minimize2, Moon, Network, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles, Sun, Target, ThumbsDown, ThumbsUp, TrendingUp, TriangleAlert } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import './styles.css';
+import './themes.css';
+import './readability.css';
+import './palette.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 const samples = {
@@ -13,6 +16,7 @@ const samples = {
 
 function App() {
   const [page, setPage] = useState('analyzer');
+  const [theme, setTheme] = useState(() => localStorage.getItem('complaint-intelligence-theme') === 'light' ? 'light' : 'dark');
   const [text, setText] = useState('');
   const [sample, setSample] = useState('');
   const [result, setResult] = useState(null);
@@ -22,6 +26,12 @@ function App() {
   const [dashboard, setDashboard] = useState(null);
   const [health, setHealth] = useState(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('complaint-intelligence-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     fetch(`${API}/api/health`).then((response) => response.json()).then(setHealth).catch(() => setHealth({ status: 'offline', model_ready: false }));
@@ -62,8 +72,8 @@ function App() {
 
   const selectSample = (value) => { setSample(value); setText(samples[value] || ''); };
 
-  return <div className="app-shell">
-    <aside className="sidebar">
+  return <div className={sidebarCollapsed ? 'app-shell sidebar-collapsed' : 'app-shell'}>
+    <aside className="sidebar" aria-hidden={sidebarCollapsed} inert={sidebarCollapsed}>
       <div className="brand"><div className="brand-mark">CI</div><div><strong>Complaint</strong><strong className="brand-accent">Intelligence</strong><small>Resolution workspace</small></div></div>
       <div className="side-label">Workspace</div>
       <button className={page === 'analyzer' ? 'nav-item active' : 'nav-item'} onClick={() => setPage('analyzer')}><MessageSquareText size={17}/> Analyzer <span>01</span></button>
@@ -71,7 +81,16 @@ function App() {
       <div className="side-footer"><div className="side-label">System</div><div className="system-state"><span className={health?.status === 'ok' ? 'pulse online' : 'pulse'}></span>{health?.model_ready ? 'Model online' : 'Model unavailable'}</div><p>Classical NLP triage powered by TF-IDF and Linear SVM.</p></div>
     </aside>
     <main className="main-content">
-      <header className="topbar"><div className="topbar-brand"><div className="topbar-mark">CI</div><div><div className="topbar-product">Complaint <em>Intelligence</em></div><div className="topbar-subtitle">NLP resolution workspace <span>/</span> {page === 'analyzer' ? 'Analyzer' : 'Analytics'}</div></div></div><nav className="top-nav-links"><button className={page === 'analyzer' ? 'selected' : ''} onClick={() => setPage('analyzer')}><MessageSquareText size={14}/> Analyze</button><button className={page === 'analytics' ? 'selected' : ''} onClick={() => setPage('analytics')}><BarChart3 size={14}/> Review analytics</button></nav><div className="top-actions"><div className="top-meta"><span className="status-pill"><span className="live-dot"></span> System online</span><span className="avatar">CI</span></div><button className="fullscreen-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'} title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>{isFullscreen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{isFullscreen ? 'Exit' : 'Fullscreen'}</span></button></div></header>
+      <header className="topbar">
+        <button className="sidebar-toggle" onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!sidebarCollapsed} title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>{sidebarCollapsed ? <PanelLeftOpen size={18}/> : <PanelLeftClose size={18}/>}</button>
+        <div className="topbar-brand"><div className="topbar-mark">CI</div><div><div className="topbar-product">Complaint <em>Intelligence</em></div><div className="topbar-subtitle">NLP resolution workspace <span>/</span> {page === 'analyzer' ? 'Analyzer' : 'Analytics'}</div></div></div>
+        <nav className="top-nav-links"><button className={page === 'analyzer' ? 'selected' : ''} onClick={() => setPage('analyzer')}><MessageSquareText size={14}/> Analyze</button><button className={page === 'analytics' ? 'selected' : ''} onClick={() => setPage('analytics')}><BarChart3 size={14}/> Review analytics</button></nav>
+        <div className="top-actions">
+          <div className="top-meta"><span className="status-pill"><span className="live-dot"></span> System online</span><span className="avatar">CI</span></div>
+          <button className="theme-toggle" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'light'} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
+          <button className="fullscreen-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'} title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>{isFullscreen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{isFullscreen ? 'Exit' : 'Fullscreen'}</span></button>
+        </div>
+      </header>
       {page === 'analyzer' ? <Analyzer text={text} setText={setText} sample={sample} selectSample={selectSample} result={result} history={history} busy={busy} error={error} analyze={analyze}/> : <Analytics dashboard={dashboard}/>} 
     </main>
   </div>;

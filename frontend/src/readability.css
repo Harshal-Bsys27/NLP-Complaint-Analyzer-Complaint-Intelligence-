@@ -1,0 +1,636 @@
+body {
+  font-size: 16px;
+}
+
+.sidebar {
+  width: 260px;
+  padding: 28px 20px;
+}
+
+.main-content {
+  width: calc(100% - 260px);
+  margin-left: 260px;
+  transition: width .26s ease, margin-left .26s ease;
+}
+
+.sidebar {
+  transition: width .26s ease, transform .26s ease, background-color .24s ease;
+}
+
+.sidebar-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  transform: translateX(calc(-100% - 1px));
+  pointer-events: none;
+}
+
+.app-shell.sidebar-collapsed .main-content {
+  width: 100%;
+  margin-left: 0;
+}
+
+.brand {
+  gap: 13px;
+}
+
+.brand strong {
+  font-size: 19px;
+}
+
+.brand small {
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.side-label,
+.overline,
+.mono,
+.breadcrumb {
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.nav-item {
+  gap: 12px;
+  padding: 13px 10px;
+  font-size: 15px;
+}
+
+.nav-item span {
+  font-size: 12px;
+}
+
+.system-state {
+  font-size: 14px;
+}
+
+.side-footer p {
+  font-size: 13px;
+}
+
+.topbar {
+  min-height: 122px;
+  padding: 24px 42px;
+  gap: 22px;
+}
+
+.topbar-brand {
+  gap: 16px;
+}
+
+.topbar-mark {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  font-size: 15px;
+}
+
+.topbar-product {
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.topbar-subtitle {
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.top-nav-links button {
+  padding: 12px 15px;
+  font-size: 14px;
+}
+
+.top-meta {
+  font-size: 12px;
+}
+
+.content-wrap {
+  max-width: 1480px;
+  padding: 52px 54px 78px;
+}
+
+.section-intro {
+  max-width: 900px;
+  margin-bottom: 36px;
+}
+
+.section-intro p {
+  max-width: 760px;
+  font-size: 17px;
+}
+
+.composer-grid,
+.chart-grid {
+  gap: 20px;
+}
+
+.composer-panel {
+  padding: 25px;
+}
+
+.method-panel {
+  padding: 27px;
+}
+
+.panel-heading strong {
+  font-size: 15px;
+}
+
+.panel-index {
+  font-size: 12px;
+}
+
+.sample-row {
+  gap: 9px;
+  font-size: 14px;
+}
+
+.sample {
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+textarea {
+  min-height: 210px;
+  padding: 18px;
+  font-size: 16px;
+}
+
+.composer-footer {
+  font-size: 12px;
+}
+
+.primary-action {
+  padding: 13px 17px;
+  font-size: 14px;
+}
+
+.error {
+  font-size: 14px;
+}
+
+.method-panel h3 {
+  font-size: 23px;
+}
+
+.method-panel p {
+  font-size: 15px;
+}
+
+.method span {
+  font-size: 14px;
+}
+
+.method b {
+  font-size: 15px;
+}
+
+.result-section,
+.history {
+  margin-top: 48px;
+}
+
+.result-heading h2,
+.section-heading h2 {
+  font-size: 25px;
+}
+
+.status-chip {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.result-grid {
+  gap: 14px;
+}
+
+.result-card {
+  min-height: 158px;
+  padding: 20px;
+}
+
+.card-label {
+  font-size: 11px;
+}
+
+.result-card strong {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.detail-grid {
+  gap: 16px;
+}
+
+.detail-panel {
+  padding: 23px;
+}
+
+.detail-line {
+  gap: 18px;
+  font-size: 14px;
+}
+
+.processed {
+  font-size: 15px;
+}
+
+.risk-row {
+  font-size: 14px;
+}
+
+.feedback-panel {
+  padding: 18px 22px;
+}
+
+.feedback-panel strong {
+  font-size: 14px;
+}
+
+.feedback-panel > div:first-child span {
+  font-size: 13px;
+}
+
+.feedback-actions button {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.muted {
+  font-size: 12px;
+}
+
+.history-row {
+  gap: 16px;
+  padding: 16px 0;
+  font-size: 14px;
+}
+
+.history-time {
+  font-size: 12px;
+}
+
+.tag {
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.stat-grid {
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  grid-template-columns: 38px 1fr;
+  gap: 6px 12px;
+  min-height: 108px;
+  padding: 20px;
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.stat > span:not(.stat-icon) {
+  font-size: 12px;
+}
+
+.stat strong {
+  font-size: 22px;
+}
+
+.analytics-hero {
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.data-badge {
+  min-width: 230px;
+  padding: 18px;
+}
+
+.data-badge b {
+  font-size: 14px;
+}
+
+.data-badge small {
+  font-size: 12px;
+}
+
+.dashboard-section-title {
+  margin: 28px 0 18px;
+}
+
+.dashboard-section-title h2 {
+  font-size: 25px;
+}
+
+.filter-bar {
+  gap: 12px;
+  padding: 14px;
+  margin: 0 0 24px;
+}
+
+.filter-title {
+  font-size: 12px;
+}
+
+.filter-bar select,
+.filter-bar input {
+  padding: 11px 13px;
+  font-size: 14px;
+}
+
+.refresh-button,
+.export-button {
+  padding: 11px 14px;
+  font-size: 13px;
+}
+
+.analytics-loading {
+  margin: -10px 0 18px;
+  font-size: 12px;
+}
+
+.signal-grid {
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 16px;
+}
+
+.signal-panel,
+.chart-panel,
+.records-panel,
+.matrix-panel {
+  padding: 22px;
+}
+
+.signal-item {
+  margin-top: 19px;
+}
+
+.signal-item > div:first-child {
+  gap: 12px;
+  font-size: 14px;
+}
+
+.signal-item b {
+  font-size: 13px;
+}
+
+.signal-track {
+  height: 7px;
+  margin-top: 10px;
+}
+
+.chart {
+  margin-top: 20px;
+}
+
+.evaluation-note {
+  gap: 14px;
+  padding: 19px;
+}
+
+.evaluation-note b {
+  font-size: 14px;
+}
+
+.evaluation-note span {
+  font-size: 13px;
+}
+
+.comparison-row {
+  grid-template-columns: 64px 1fr 170px 170px;
+  gap: 15px;
+  padding: 17px 20px;
+  font-size: 14px;
+}
+
+.comparison-row strong {
+  font-size: 13px;
+}
+
+.rank,
+.record-number {
+  font-size: 12px;
+}
+
+.record-table {
+  margin-top: 20px;
+}
+
+.record-row {
+  grid-template-columns: 40px 1fr auto auto;
+  gap: 15px;
+  padding: 15px 0;
+}
+
+.record-copy {
+  font-size: 14px;
+}
+
+.matrix-grid {
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.matrix-cell {
+  min-height: 84px;
+}
+
+.matrix-cell b {
+  font-size: 22px;
+}
+
+.matrix-cell small {
+  font-size: 10px;
+}
+
+.recharts-text {
+  font-size: 13px !important;
+}
+
+.recharts-default-tooltip {
+  font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+  .topbar {
+    gap: 12px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .topbar-brand {
+    min-width: 0;
+  }
+
+  .top-nav-links {
+    display: none;
+  }
+
+  .top-actions {
+    gap: 8px;
+  }
+
+  .content-wrap {
+    padding-right: 36px;
+    padding-left: 36px;
+  }
+
+  .signal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .signal-panel:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 205px;
+  }
+
+  .main-content {
+    width: calc(100% - 205px);
+    margin-left: 205px;
+  }
+
+  .content-wrap {
+    padding: 40px 25px 64px;
+  }
+
+  .topbar {
+    min-height: 112px;
+    padding: 18px 24px;
+  }
+
+  .topbar-product {
+    font-size: 23px;
+  }
+
+  .signal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-panel:first-child {
+    grid-column: auto;
+  }
+
+  .comparison-row {
+    grid-template-columns: 48px 1fr 130px 130px;
+  }
+}
+
+@media (max-width: 620px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .content-wrap {
+    padding: 32px 18px 52px;
+  }
+
+  .topbar {
+    min-height: 96px;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .topbar-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .topbar-mark {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 11px;
+  }
+
+  .topbar-product {
+    font-size: 16px;
+  }
+
+  .topbar-subtitle {
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+
+  .sidebar-toggle {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .top-actions {
+    gap: 4px;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar {
+    display: none;
+  }
+
+  .section-intro p {
+    font-size: 16px;
+  }
+
+  .filter-bar {
+    margin-bottom: 20px;
+  }
+
+  .stat {
+    min-height: 98px;
+  }
+
+  .signal-panel,
+  .chart-panel,
+  .records-panel,
+  .matrix-panel {
+    padding: 18px;
+  }
+
+  .comparison-row {
+    grid-template-columns: 36px minmax(0, 1fr) 90px;
+    gap: 9px;
+    padding: 14px 12px;
+    font-size: 12px;
+  }
+
+  .comparison-row span:last-child {
+    display: none;
+  }
+
+  .matrix-cell {
+    min-height: 68px;
+  }
+
+  .matrix-cell b {
+    font-size: 19px;
+  }
+
+  .matrix-cell small {
+    font-size: 9px;
+  }
+}

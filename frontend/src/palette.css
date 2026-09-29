@@ -1,0 +1,668 @@
+html {
+  --light-header-gradient: linear-gradient(112deg, #285575 0%, #2f6c7c 58%, #347783 100%);
+  --dark-header-gradient: linear-gradient(112deg, #1d3147 0%, #204655 64%, #1a4649 100%);
+  --light-sidebar-gradient: linear-gradient(165deg, #294e69 0%, #2b5871 62%, #315d68 100%);
+  --dark-sidebar-gradient: linear-gradient(165deg, #152638 0%, #182c40 64%, #1b3740 100%);
+  --light-page-gradient: linear-gradient(135deg, #edf2f7 0%, #f3f6fa 52%, #eaf1f5 100%);
+  --dark-page-gradient: linear-gradient(135deg, #151c26 0%, #18212c 54%, #14232b 100%);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #151c26;
+  --sidebar-bg: #152638;
+  --sidebar-active-bg: #20384d;
+  --sidebar-text: #edf4f9;
+  --sidebar-muted: #c2d0dc;
+  --sidebar-accent: #a6dff3;
+  --sidebar-line: #3c566d;
+  --header-bg: #1d354a;
+  --header-text: #f2f7fb;
+  --header-muted: #c4d2de;
+  --header-accent: #a6dff3;
+  --header-line: #3d586d;
+  --header-control-bg: rgba(8, 20, 31, .24);
+  --header-selected-bg: #2b465c;
+  --header-selected-text: #f2f7fb;
+  --surface: #1b2531;
+  --surface-raised: #24313e;
+  --surface-muted: #202d3a;
+  --surface-accent: #203944;
+  --line: #374656;
+  --text: #edf2f7;
+  --muted: #b1bdca;
+  --subtle: #929faf;
+  --accent: #70c2e1;
+  --accent-strong: #286e8b;
+  --accent-soft: #223b49;
+  --accent-line: #3a5b6b;
+  --positive: #69c6a8;
+  --positive-soft: #1c3934;
+  --warning: #f2bb70;
+  --danger: #ff967d;
+  --danger-soft: #3b2928;
+  --chart-f1: #55a5e4;
+  --chart-accuracy: #4bc0a4;
+  --chart-precision: #edb354;
+  --chart-recall: #ed806d;
+  --shadow: 0 12px 28px rgba(0, 0, 0, .14);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #edf2f7;
+  --sidebar-bg: #294f6c;
+  --sidebar-active-bg: #376583;
+  --sidebar-text: #f7fbff;
+  --sidebar-muted: #d4e2ed;
+  --sidebar-accent: #b6e6f7;
+  --sidebar-line: #53748c;
+  --header-bg: #2b5f83;
+  --header-text: #f7fbff;
+  --header-muted: #d4e3ef;
+  --header-accent: #b6e6f7;
+  --header-line: #244e6b;
+  --header-control-bg: rgba(13, 41, 61, .24);
+  --header-selected-bg: #e5f1f8;
+  --header-selected-text: #234c68;
+  --surface: #f8fafc;
+  --surface-raised: #edf3f8;
+  --surface-muted: #e3ebf2;
+  --surface-accent: #deedf1;
+  --line: #cbd7e2;
+  --text: #202b39;
+  --muted: #526174;
+  --subtle: #68788b;
+  --accent: #236f91;
+  --accent-strong: #246e90;
+  --accent-soft: #dcebf2;
+  --accent-line: #b9d2df;
+  --positive: #1c745e;
+  --positive-soft: #e2f1eb;
+  --warning: #935b18;
+  --danger: #a74335;
+  --danger-soft: #fff0eb;
+  --chart-f1: #347fc4;
+  --chart-accuracy: #238d79;
+  --chart-precision: #b8791b;
+  --chart-recall: #bd5a4d;
+  --shadow: 0 8px 24px rgba(34, 54, 76, .07);
+}
+
+html[data-theme] {
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+html[data-theme] body {
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+html[data-theme] .app-shell {
+  color: var(--text);
+  background-color: var(--page-bg);
+  background-image: var(--light-page-gradient);
+  transition: color .24s ease, background-color .24s ease;
+}
+
+html[data-theme="dark"] .app-shell {
+  background-image: var(--dark-page-gradient);
+}
+
+html[data-theme] .sidebar {
+  color: var(--sidebar-text);
+  border-color: var(--sidebar-line);
+  background: var(--sidebar-bg);
+  isolation: isolate;
+  transition: color .24s ease, background-color .24s ease, border-color .24s ease;
+}
+
+html[data-theme] .sidebar::before,
+html[data-theme] .sidebar::after,
+html[data-theme] .topbar::before,
+html[data-theme] .topbar::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+
+html[data-theme="light"] .sidebar::before,
+html[data-theme="light"] .topbar::before {
+  background: var(--light-sidebar-gradient);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .sidebar::after,
+html[data-theme="dark"] .topbar::after {
+  background: var(--dark-sidebar-gradient);
+  opacity: 1;
+}
+
+html[data-theme="light"] .topbar::before {
+  background: var(--light-header-gradient);
+}
+
+html[data-theme="dark"] .topbar::after {
+  background: var(--dark-header-gradient);
+}
+
+html[data-theme] .sidebar > *,
+html[data-theme] .topbar > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme] .sidebar .brand strong,
+html[data-theme] .sidebar .system-state {
+  color: var(--sidebar-text);
+}
+
+html[data-theme] .sidebar .brand-accent,
+html[data-theme] .sidebar .brand-mark,
+html[data-theme] .sidebar .nav-item.active svg {
+  color: var(--sidebar-accent);
+}
+
+html[data-theme] .sidebar .brand-mark {
+  border-color: var(--sidebar-line);
+}
+
+html[data-theme] .sidebar .brand small,
+html[data-theme] .sidebar .side-label,
+html[data-theme] .sidebar .side-footer p,
+html[data-theme] .sidebar .nav-item,
+html[data-theme] .sidebar .nav-item span {
+  color: var(--sidebar-muted);
+}
+
+html[data-theme] .sidebar .side-footer {
+  border-color: var(--sidebar-line);
+}
+
+html[data-theme] .sidebar .nav-item:hover,
+html[data-theme] .sidebar .nav-item.active {
+  color: var(--sidebar-text);
+  border-color: var(--sidebar-line);
+  background: var(--sidebar-active-bg);
+  box-shadow: inset 3px 0 var(--sidebar-accent);
+}
+
+html[data-theme] .topbar {
+  color: var(--header-text);
+  border-color: var(--header-line);
+  background: var(--header-bg);
+  box-shadow: 0 8px 24px rgba(17, 35, 52, .12);
+  isolation: isolate;
+  transition: color .24s ease, background-color .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+html[data-theme] .topbar .topbar-product,
+html[data-theme] .topbar .topbar-product em {
+  color: var(--header-text);
+}
+
+html[data-theme] .topbar .topbar-product em,
+html[data-theme] .topbar .topbar-mark {
+  color: var(--header-accent);
+}
+
+html[data-theme] .topbar .topbar-mark {
+  border-color: var(--header-line);
+}
+
+html[data-theme] .topbar .topbar-subtitle {
+  color: var(--header-muted);
+}
+
+html[data-theme] .topbar .topbar-subtitle span {
+  color: var(--header-accent);
+}
+
+html[data-theme] .topbar .top-meta {
+  color: var(--header-muted);
+}
+
+html[data-theme] .topbar .status-pill {
+  color: var(--header-text);
+  border-color: var(--header-line);
+  background: var(--header-control-bg);
+}
+
+html[data-theme] .topbar .avatar {
+  color: var(--header-text);
+  border: 1px solid var(--header-line);
+  background: var(--header-control-bg);
+}
+
+html[data-theme] .topbar .top-nav-links button {
+  color: var(--header-muted);
+}
+
+html[data-theme] .topbar .top-nav-links button:hover,
+html[data-theme] .topbar .top-nav-links button.selected {
+  color: var(--header-selected-text);
+  border-color: var(--header-line);
+  background: var(--header-selected-bg);
+}
+
+html[data-theme] .topbar .top-nav-links button.selected svg {
+  color: var(--header-selected-text);
+}
+
+html[data-theme] .topbar .theme-toggle,
+html[data-theme] .topbar .fullscreen-button,
+html[data-theme] .topbar .sidebar-toggle {
+  color: var(--header-text);
+  border-color: var(--header-line);
+  background: var(--header-control-bg);
+}
+
+html[data-theme] .topbar .theme-toggle:hover,
+html[data-theme] .topbar .fullscreen-button:hover,
+html[data-theme] .topbar .sidebar-toggle:hover {
+  color: var(--header-text);
+  border-color: var(--header-accent);
+  background: var(--header-selected-bg);
+}
+
+html[data-theme] .brand strong,
+html[data-theme] .topbar-product,
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] .panel-heading strong,
+html[data-theme] .section-heading h2,
+html[data-theme] .dashboard-section-title h2,
+html[data-theme] .method b,
+html[data-theme] .detail-line b,
+html[data-theme] .feedback-panel strong,
+html[data-theme] .stat strong,
+html[data-theme] .comparison-row b,
+html[data-theme] .signal-item b,
+html[data-theme] .result-card strong {
+  color: var(--text);
+}
+
+html[data-theme] .brand-accent,
+html[data-theme] .topbar-product em,
+html[data-theme] .overline,
+html[data-theme] .panel-index,
+html[data-theme] .nav-item.active svg,
+html[data-theme] .method,
+html[data-theme] .risk-row b,
+html[data-theme] .comparison-row strong,
+html[data-theme] .filter-title,
+html[data-theme] .analytics-loading {
+  color: var(--accent);
+}
+
+html[data-theme] .brand-mark,
+html[data-theme] .topbar-mark {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  box-shadow: none;
+}
+
+html[data-theme] .brand small,
+html[data-theme] .side-label,
+html[data-theme] .topbar-subtitle,
+html[data-theme] .muted,
+html[data-theme] .history-time,
+html[data-theme] .rank,
+html[data-theme] .record-number,
+html[data-theme] .side-footer p,
+html[data-theme] .method-panel p,
+html[data-theme] .method span,
+html[data-theme] .section-intro p,
+html[data-theme] .top-meta,
+html[data-theme] .data-badge small {
+  color: var(--muted);
+}
+
+html[data-theme] .topbar-subtitle span,
+html[data-theme] .nav-item span,
+html[data-theme] .tag {
+  color: var(--subtle);
+}
+
+html[data-theme] .side-footer,
+html[data-theme] .history-list,
+html[data-theme] .history-row,
+html[data-theme] .comparison-row,
+html[data-theme] .record-table,
+html[data-theme] .detail-line,
+html[data-theme] .risk-row,
+html[data-theme] .method {
+  border-color: var(--line);
+}
+
+html[data-theme] .nav-item,
+html[data-theme] .top-nav-links button {
+  color: var(--muted);
+}
+
+html[data-theme] .nav-item:hover,
+html[data-theme] .nav-item.active,
+html[data-theme] .top-nav-links button:hover,
+html[data-theme] .top-nav-links button.selected {
+  color: var(--text);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+html[data-theme] .top-nav-links button.selected svg {
+  color: var(--accent);
+}
+
+html[data-theme] .composer-panel,
+html[data-theme] .chart-panel,
+html[data-theme] .detail-panel,
+html[data-theme] .comparison-table,
+html[data-theme] .records-panel,
+html[data-theme] .matrix-panel,
+html[data-theme] .result-card {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme] .method-panel {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface-accent);
+}
+
+html[data-theme] .stat {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .signal-panel {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface-raised);
+}
+
+html[data-theme] .feedback-panel,
+html[data-theme] .filter-bar,
+html[data-theme] .refresh-button {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .data-badge,
+html[data-theme] .evaluation-note {
+  color: var(--positive);
+  border-color: var(--accent-line);
+  background: var(--positive-soft);
+}
+
+html[data-theme] .data-badge b,
+html[data-theme] .evaluation-note b {
+  color: var(--positive);
+}
+
+html[data-theme] .evaluation-note span {
+  color: var(--muted);
+}
+
+html[data-theme] .status-chip {
+  color: var(--positive);
+  border-color: var(--accent-line);
+  background: var(--positive-soft);
+}
+
+html[data-theme] .status-pill {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .avatar,
+html[data-theme] .card-icon,
+html[data-theme] .stat-icon {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+html[data-theme] .result-card.aqua .card-icon,
+html[data-theme] .result-card.aqua strong {
+  color: var(--positive);
+}
+
+html[data-theme] .result-card.coral .card-icon,
+html[data-theme] .result-card.coral strong,
+html[data-theme] .error {
+  color: var(--danger);
+}
+
+html[data-theme] .result-card:nth-child(2) {
+  background: var(--positive-soft);
+}
+
+html[data-theme] .result-card:nth-child(3) {
+  background: var(--danger-soft);
+}
+
+html[data-theme] textarea,
+html[data-theme] .filter-bar select,
+html[data-theme] .filter-bar input {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+html[data-theme] textarea::placeholder,
+html[data-theme] .filter-bar input::placeholder {
+  color: var(--subtle);
+  opacity: 1;
+}
+
+html[data-theme] textarea:focus,
+html[data-theme] .filter-bar select:focus,
+html[data-theme] .filter-bar input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+html[data-theme] .sample,
+html[data-theme] .feedback-actions button {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .sample.active,
+html[data-theme] .sample:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+html[data-theme] .theme-toggle,
+html[data-theme] .fullscreen-button {
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .theme-toggle:hover,
+html[data-theme] .fullscreen-button:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+html[data-theme] .theme-toggle:focus-visible,
+html[data-theme] .fullscreen-button:focus-visible,
+html[data-theme] .sidebar-toggle:focus-visible,
+html[data-theme] button:focus-visible,
+html[data-theme] a:focus-visible,
+html[data-theme] select:focus-visible,
+html[data-theme] input:focus-visible,
+html[data-theme] textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-theme] .primary-action,
+html[data-theme] .export-button {
+  color: #fff;
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+html[data-theme] .primary-action:hover,
+html[data-theme] .export-button:hover {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+html[data-theme] .refresh-button:hover:not(:disabled),
+html[data-theme] .feedback-actions button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+html[data-theme] .tag {
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .tag.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+html[data-theme] .confidence {
+  background: var(--surface-muted);
+}
+
+html[data-theme] .confidence span,
+html[data-theme] .signal-track i.mint {
+  background: var(--accent);
+}
+
+html[data-theme] .signal-track i.aqua {
+  background: var(--positive);
+}
+
+html[data-theme] .signal-track i.coral {
+  background: var(--danger);
+}
+
+html[data-theme] .signal-track {
+  background: var(--line);
+}
+
+html[data-theme] .matrix-cell {
+  color: #fff;
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+html[data-theme] .matrix-cell small {
+  color: #f2f7fa;
+}
+
+html[data-theme] .pulse,
+html[data-theme] .live-dot {
+  background: var(--positive);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--positive) 16%, transparent);
+}
+
+html[data-theme] .recharts-cartesian-axis-tick-value {
+  fill: var(--muted) !important;
+}
+
+html[data-theme] .recharts-cartesian-axis-line,
+html[data-theme] .recharts-cartesian-axis-tick-line,
+html[data-theme] .recharts-cartesian-grid line {
+  stroke: var(--line) !important;
+}
+
+html[data-theme] .recharts-bar-rectangle path[fill="#b6f36b"] {
+  fill: var(--chart-f1) !important;
+}
+
+html[data-theme] .recharts-bar-rectangle path[fill="#85e4d1"] {
+  fill: var(--chart-accuracy) !important;
+}
+
+html[data-theme] .recharts-sector[data-recharts-item-index="0"] {
+  fill: var(--chart-f1) !important;
+}
+
+html[data-theme] .recharts-sector[data-recharts-item-index="1"] {
+  fill: var(--chart-accuracy) !important;
+}
+
+html[data-theme] .recharts-sector[data-recharts-item-index="2"] {
+  fill: var(--chart-precision) !important;
+}
+
+html[data-theme] .recharts-sector[data-recharts-item-index="3"] {
+  fill: var(--chart-recall) !important;
+}
+
+html[data-theme] .recharts-tooltip-wrapper .recharts-default-tooltip {
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow);
+}
+
+html[data-theme] .recharts-tooltip-item,
+html[data-theme] .recharts-tooltip-label {
+  color: var(--text) !important;
+}
+
+html[data-theme] .composer-panel,
+html[data-theme] .method-panel,
+html[data-theme] .chart-panel,
+html[data-theme] .detail-panel,
+html[data-theme] .result-card,
+html[data-theme] .stat,
+html[data-theme] .signal-panel,
+html[data-theme] .filter-bar,
+html[data-theme] .comparison-table,
+html[data-theme] .records-panel,
+html[data-theme] .matrix-panel,
+html[data-theme] .feedback-panel,
+html[data-theme] .data-badge,
+html[data-theme] .evaluation-note,
+html[data-theme] .status-chip,
+html[data-theme] .tag,
+html[data-theme] .sample,
+html[data-theme] .refresh-button,
+html[data-theme] .theme-toggle,
+html[data-theme] .fullscreen-button,
+html[data-theme] .sidebar-toggle,
+html[data-theme] .nav-item,
+html[data-theme] .top-nav-links button,
+html[data-theme] textarea,
+html[data-theme] input,
+html[data-theme] select {
+  transition: color .24s ease, background-color .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] *,
+  html[data-theme] *::before,
+  html[data-theme] *::after {
+    transition-duration: .01ms !important;
+  }
+}
