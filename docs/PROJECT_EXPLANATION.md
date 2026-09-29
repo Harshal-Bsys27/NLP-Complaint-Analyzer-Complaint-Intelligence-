@@ -82,26 +82,20 @@ This part is simple and easy to explain since it is based on the predicted label
 
 ## How the UI works
 
-The interface is built using Streamlit. It has:
-
-- a text area for entering a complaint
-- an Analyze Complaint button
-- result cards for category, sentiment, priority, and department
-- a small NLP analysis section with processed text and keywords
-- a dashboard for analytics
+The primary interface is a React application built with Vite. It sends complaint-analysis and dashboard requests to the FastAPI backend. The analyzer displays category, sentiment, priority, department, confidence, evidence terms, risk, and the recommended next action. The analytics page presents saved model metrics, model comparisons, filtered complaint summaries, and a confusion matrix.
 
 ## What happens when a user enters a complaint?
 
 The flow is:
 
-1. The complaint text is entered in the UI.
+1. The complaint text is entered in the React UI and submitted to FastAPI.
 2. The text is cleaned and normalized.
 3. The text is transformed using TF-IDF.
 4. The saved model predicts the category.
 5. Sentiment is evaluated.
 6. Priority is estimated from urgency keywords.
 7. Department is recommended from the predicted category.
-8. Results are displayed to the user.
+8. FastAPI returns a structured JSON response and the React UI displays the results.
 
 ## What are the evaluation results?
 

@@ -38,7 +38,6 @@ The project intentionally uses explainable NLP and classical machine learning ra
 - Logistic Regression sentiment classifier
 - Transparent keyword-based priority rules
 - Department recommendation mapping
-- Streamlit academic interface
 - React + Vite premium interface
 - FastAPI inference and analytics API
 - Model comparison workflow
@@ -88,7 +87,6 @@ The sentiment model is a baseline because it was trained on general positive/neg
 ```text
 NLP_Complaint_Analyzer/
 |
-|-- app.py                         # Streamlit academic interface
 |-- api/
 |   |-- main.py                    # FastAPI backend and API endpoints
 |   |-- __init__.py
@@ -141,25 +139,7 @@ The repository also contains local virtual environments such as `.venv/` and `ve
 
 ## 4. System Architecture
 
-There are two supported interfaces using the same Python NLP assets.
-
-### Streamlit path
-
-```text
-User
-  |
-  v
-Streamlit app.py
-  |
-  +--> src/preprocessing.py
-  +--> src/classifier.py --> models/complaint_classifier.joblib
-  +--> src/sentiment.py  --> models/sentiment_model.joblib
-  +--> src/priority.py
-  +--> src/department.py
-  +--> dashboard data and charts
-```
-
-### React + FastAPI path
+The supported application is a React + FastAPI system. The React interface calls the API over HTTP; FastAPI coordinates shared Python NLP modules and saved model artifacts.
 
 ```text
 User
@@ -178,7 +158,7 @@ FastAPI api/main.py
   +--> analytics artifacts and CSV
 ```
 
-The React + FastAPI path is the preferred polished product interface. Streamlit remains useful for a simple academic demonstration and fallback.
+Training scripts run separately and write model/vectorizer artifacts. Inference loads those files; it does not retrain for each complaint.
 
 ---
 
@@ -396,35 +376,7 @@ The current verified suite contains five tests covering preprocessing, priority,
 
 ---
 
-## 8. Running the Applications
-
-### 8.1 Streamlit
-
-```powershell
-python -m streamlit run app.py
-```
-
-Use the local URL shown by Streamlit, normally:
-
-```text
-http://localhost:8501
-```
-
-Streamlit includes:
-
-- Analyzer page
-- Sample complaints
-- Category, sentiment, priority, and department results
-- NLP interpretation
-- Analysis history
-- JSON analysis download
-- Dashboard charts
-- Dataset filtering
-- Evaluation metrics
-- Confusion matrix table
-- Complaint records
-
-### 8.2 React + FastAPI
+## 8. Running the React + FastAPI Application
 
 Open two terminals.
 
@@ -612,14 +564,6 @@ This remains an academic demonstration, not a production customer-support system
 - [ ] Dashboard export downloads
 - [ ] Confusion matrix renders
 - [ ] Mobile layout remains readable
-
-### Streamlit
-
-- [ ] Analyzer works
-- [ ] Dashboard loads with the 50,502-row dataset
-- [ ] Evaluation metrics appear
-- [ ] Confusion matrix table appears
-- [ ] Charts do not overlap
 
 ---
 

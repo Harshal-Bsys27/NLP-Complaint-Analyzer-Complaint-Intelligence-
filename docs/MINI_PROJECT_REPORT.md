@@ -108,7 +108,7 @@ The system uses Natural Language Processing and classical machine learning metho
 
 ## 1.5 Application Context
 
-The project contains a Streamlit interface for simple academic demonstration and a React + FastAPI interface for a more complete dashboard experience. The system is explainable because it can show important evidence terms, category confidence, sentiment information, and the rule-based reason for priority assignment. Therefore, the project demonstrates both the theoretical concepts of NLP and their practical use in customer support automation.
+The project contains a React + FastAPI application with a complaint analyzer and analytics dashboard. The system is explainable because it can show important evidence terms, category confidence, sentiment information, and the rule-based reason for priority assignment. Therefore, the project demonstrates both the theoretical concepts of NLP and their practical use in customer support automation.
 
 ## 1.6 Current Project Dataset
 
@@ -201,7 +201,7 @@ The specific objectives of the project are:
 7. To estimate the urgency of a complaint as Low, Medium, or High using understandable priority rules.
 8. To recommend an appropriate department based on the predicted complaint category.
 9. To provide confidence and evidence information so that users can understand the prediction.
-10. To display the analysis through an interactive Streamlit application and a React + FastAPI dashboard.
+10. To display the analysis through an interactive React frontend connected to a FastAPI backend.
 11. To evaluate the category and sentiment models using accuracy, precision, recall, F1-score, and confusion matrix analysis.
 12. To create a modular implementation that can be retrained and extended with improved datasets in the future.
 
@@ -235,7 +235,7 @@ The software resources used in the project are:
 | Virtual environment | Separates project dependencies from the global Python installation. |
 | Git and GitHub | Source-code version control and repository management. |
 | Node.js and npm | Required to install and run the React/Vite frontend. |
-| Web browser | Used to access the Streamlit, FastAPI, and React applications. |
+| Web browser | Used to access the React application and FastAPI documentation. |
 
 ## 5.3 Python Libraries and Frameworks
 
@@ -244,7 +244,6 @@ The software resources used in the project are:
 - **NLTK:** Used for stop words, lemmatization, text processing support, and the baseline sentiment corpus.
 - **scikit-learn:** Used for TF-IDF vectorization, Linear SVC, Logistic Regression, train-test splitting, and evaluation metrics.
 - **Joblib:** Used to save and load trained models and vectorizers.
-- **Streamlit:** Used to build the simple interactive academic application.
 - **FastAPI:** Used to expose health, analysis, dashboard, and retraining API endpoints.
 - **Uvicorn:** Used as the local ASGI server for running the FastAPI application.
 - **React:** Used to develop the interactive frontend dashboard.
@@ -266,7 +265,7 @@ The complaint analysis algorithm is divided into data preparation, prediction, a
 
 ## 6.2 Step 1: Accept Input
 
-The system accepts a customer complaint as a text string from the Streamlit interface, React dashboard, or API request. The input must contain meaningful complaint text so that the models can identify useful language patterns.
+The system accepts a customer complaint as a text string from the React dashboard or an API request. The input must contain meaningful complaint text so that the models can identify useful language patterns.
 
 ## 6.3 Step 2: Preprocess the Text
 
@@ -363,7 +362,7 @@ flowchart TD
 
 ## 8.1 Source Code Organization
 
-The source code is divided into modules so that preprocessing, prediction, business rules, APIs, and interfaces can be maintained independently. The main files are `app.py` for Streamlit, `api/main.py` for FastAPI, `src/preprocessing.py` for text cleaning, `src/classifier.py` for category prediction, `src/sentiment.py` for sentiment, `src/priority.py` for urgency, and `src/department.py` for routing. The training scripts save model artifacts in `models/`, while automated checks are maintained in `tests/`.
+The source code is divided into modules so that preprocessing, prediction, business rules, APIs, and interfaces can be maintained independently. The main application files are `frontend/src/main.jsx` for the React interface and `api/main.py` for FastAPI. Shared NLP modules include `src/preprocessing.py` for text cleaning, `src/classifier.py` for category prediction, `src/sentiment.py` for sentiment, `src/priority.py` for urgency, and `src/department.py` for routing. The training scripts save model artifacts in `models/`, while automated checks are maintained in `tests/`.
 
 ## 8.2 Representative Source Code
 
@@ -449,7 +448,7 @@ The exact result depends on the saved model artifacts and input text. The output
 
 ## 9.8 User Interface Output
 
-The Streamlit interface displays the analysis simply. The React + FastAPI interface presents the same result through summary cards, filters, search, analytics, recent records, evidence terms, risk, recommendations, and export support.
+The React + FastAPI interface presents the analysis through summary cards, filters, search, analytics, recent records, evidence terms, risk, recommendations, and export support.
 
 ## 9.9 System Screenshots
 
@@ -459,7 +458,7 @@ The following screenshots demonstrate the working output. Capture them after sta
 
 Show the entered complaint, category, sentiment, priority, department, confidence, risk score, and recommended action.
 
-*Insert Screenshot 1 here: Streamlit or React complaint analysis result screen.*
+*Insert Screenshot 1 here: React complaint analysis result screen.*
 
 ### Figure 9.2: Main Dashboard
 
@@ -493,7 +492,7 @@ The current category model achieved 96.32% accuracy and a 93.29% macro F1-score 
 
 ## 10.4 Application Value
 
-The project also shows the importance of presenting machine learning results through a usable interface. The Streamlit application provides a simple academic demonstration, while the React + FastAPI dashboard provides analytics, search, filtering, and a more professional user experience. Automated tests and API checks further support the reliability of the implementation.
+The project also shows the importance of presenting machine learning results through a usable interface. The React + FastAPI dashboard provides complaint analysis, analytics, search, filtering, and a professional user experience. Automated tests and API checks further support the reliability of the implementation.
 
 ## 10.5 Future Improvement
 
