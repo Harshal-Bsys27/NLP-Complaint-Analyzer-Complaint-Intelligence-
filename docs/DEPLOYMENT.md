@@ -1,9 +1,6 @@
 # Deployment
 
-The project now supports two interfaces:
-
-- Streamlit: `app.py`, useful for a simple academic demo
-- React + FastAPI: premium frontend and API for public access
+The project uses a React frontend with a FastAPI backend.
 
 ## Local React + FastAPI run
 
