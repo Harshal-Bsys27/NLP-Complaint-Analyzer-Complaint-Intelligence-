@@ -6,11 +6,10 @@ Complaint Intelligence classifies complaint narratives, estimates sentiment and 
 
 > This repository is an academic and demonstration project. Its predictions and risk indicators support review; they are not a substitute for a trained human decision-maker.
 
-<!-- Add application screenshots under docs/screenshots and link them here when available. -->
-
 ## Contents
 
 - [What it does](#what-it-does)
+- [Application screenshots](#application-screenshots)
 - [System architecture](#system-architecture)
 - [Complaint analysis flow](#complaint-analysis-flow)
 - [Models and evaluation](#models-and-evaluation)
@@ -40,6 +39,38 @@ Given complaint text, the application returns a category prediction, sentiment s
 | Interface | React + Vite dashboard connected to FastAPI |
 
 Text preprocessing lowercases and normalizes text, removes URLs, punctuation and stop words, drops short/redaction tokens, and lemmatizes the remaining terms. Training and inference use the same preprocessing function.
+
+## Application screenshots
+
+The screenshots below show the main analyzer workflow and the model analytics available in the React + FastAPI application.
+
+### 1. Analyzer workspace
+
+<p align="center">
+  <img src="docs/screenshots/Homepage.png" alt="Complaint Intelligence analyzer workspace with sample complaint controls and analysis form" width="1100">
+</p>
+<p align="center"><em>Figure 1. Analyzer workspace for entering or selecting a customer complaint.</em></p>
+
+### 2. Complaint analysis result
+
+<p align="center">
+  <img src="docs/screenshots/Analyze_Result.png" alt="Complaint analysis result showing category, sentiment, priority, department, evidence, risk, and recommendation" width="1100">
+</p>
+<p align="center"><em>Figure 2. Analysis output with predicted category, sentiment, priority, department, evidence terms, risk score, and recommended action.</em></p>
+
+### 3. Analytics dashboard
+
+<p align="center">
+  <img src="docs/screenshots/anayltics_section.png" alt="Analytics dashboard showing dataset summary metrics, category distribution, sentiment mix, and priority mix" width="1100">
+</p>
+<p align="center"><em>Figure 3. Dataset overview with complaint totals, filters, and category, sentiment, and priority summaries.</em></p>
+
+### 4. Model evaluation
+
+<p align="center">
+  <img src="docs/screenshots/model_evaluation.png" alt="Model evaluation dashboard with model comparison charts, scores, and confusion matrix" width="1100">
+</p>
+<p align="center"><em>Figure 4. Saved model comparison, evaluation profile, and confusion matrix for the held-out test set.</em></p>
 
 ## System architecture
 
