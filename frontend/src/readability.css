@@ -255,6 +255,36 @@ textarea {
   padding: 18px 22px;
 }
 
+.feedback-corrections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-corrections select {
+  min-width: 170px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface-muted);
+  font-size: 12px;
+}
+
+.export-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-actions .export-button {
+  justify-content: center;
+}
+
+.export-json {
+  filter: saturate(.75);
+}
+
 .feedback-panel strong {
   font-size: 14px;
 }
@@ -598,6 +628,16 @@ textarea {
 
   .filter-bar {
     margin-bottom: 20px;
+  }
+
+  .export-actions {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .export-actions .export-button {
+    flex: 1;
   }
 
   .stat {
