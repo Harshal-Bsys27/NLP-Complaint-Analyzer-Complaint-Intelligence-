@@ -36,6 +36,7 @@ Given complaint text, the application returns a category prediction, sentiment s
 | Risk and next action | Explainable rules using priority, sentiment, and category-model confidence |
 | Dashboard | Complaint summaries, model comparison, evaluation charts, and confusion matrix |
 | Human review | Feedback captured locally as JSON Lines for later review |
+| Complaint tracking | Create cases, update status, and retain a local resolution history |
 | Interface | React + Vite dashboard connected to FastAPI |
 
 Text preprocessing lowercases and normalizes text, removes URLs, punctuation and stop words, drops short/redaction tokens, and lemmatizes the remaining terms. Training and inference use the same preprocessing function.
@@ -301,6 +302,9 @@ Base URL for local development: `http://127.0.0.1:8000`.
 | `GET` | `/api/dashboard` | Evaluation, model comparison, and complaint summaries |
 | `POST` | `/api/feedback` | Append a human review record to local JSONL |
 | `POST` | `/api/retrain` | Validate an uploaded CSV and retrain the category model |
+| `POST` | `/api/cases` | Create a tracked complaint case from an analysis result |
+| `GET` | `/api/cases` | List cases with optional status and text filters |
+| `PATCH` | `/api/cases/status` | Update a case status and append to its history |
 
 ### Analyze a complaint
 
@@ -387,7 +391,7 @@ Before exposing the API publicly, add authentication, rate limiting, privacy con
 - The risk score is an operational indicator, not a validated financial, legal, or customer-harm assessment.
 - Category results depend on the training data and label quality. The returned confidence score is not probability-calibrated.
 - The API has no authentication or rate limiting by default. Do not send sensitive real-customer complaints to a public deployment.
-- The dataset and feedback can contain sensitive information. Keep them local or use an approved secure storage process.
+- The dataset, feedback, and case records can contain sensitive information. Keep them local or use an approved secure storage process.
 
 ## Project documents
 
