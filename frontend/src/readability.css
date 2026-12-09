@@ -312,6 +312,148 @@ textarea {
   font-size: 12px;
 }
 
+.tracker-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+.tracker-toolbar select,
+.tracker-toolbar input,
+.case-actions select {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.tracker-toolbar select,
+.case-actions select {
+  padding: 8px 10px;
+}
+
+.tracker-toolbar input {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 12px;
+}
+
+.tracker-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.tracker-heading {
+  margin-bottom: 12px;
+}
+
+.case-list {
+  display: grid;
+  gap: 12px;
+}
+
+.case-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.case-card-header,
+.case-actions,
+.case-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.case-card-header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.case-card-header strong {
+  font-size: 16px;
+}
+
+.case-id {
+  color: var(--accent);
+  font: 11px 'DM Mono';
+}
+
+.case-status {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--surface-muted);
+  font: 10px 'DM Mono';
+  text-transform: uppercase;
+}
+
+.status-under-review {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.status-resolved,
+.status-closed {
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+.case-copy {
+  margin: 14px 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.case-meta {
+  align-items: stretch;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.case-meta span {
+  flex: 1;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.case-meta b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font: 9px 'DM Mono';
+  text-transform: uppercase;
+}
+
+.case-actions {
+  margin-top: 12px;
+}
+
+.empty-state {
+  padding: 28px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface-raised);
+  text-align: center;
+}
+
 .tag {
   padding: 6px 8px;
   font-size: 11px;
@@ -495,6 +637,38 @@ textarea {
 
 .recharts-default-tooltip {
   font-size: 13px;
+}
+
+@media (max-width: 620px) {
+  .tracker-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tracker-toolbar input,
+  .tracker-toolbar select,
+  .tracker-toolbar .refresh-button {
+    width: 100%;
+  }
+
+  .tracker-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .case-card {
+    padding: 16px;
+  }
+
+  .case-card-header,
+  .case-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .case-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (max-width: 1200px) {

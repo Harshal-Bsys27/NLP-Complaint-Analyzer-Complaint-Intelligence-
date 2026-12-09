@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import tempfile
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -53,6 +54,49 @@ class FeedbackRequest(BaseModel):
     predicted_priority: str
     corrected_priority: str | None = None
     helpful: bool
+
+
+class CaseCreateRequest(BaseModel):
+    complaint_text: str = Field(min_length=5, max_length=5000)
+    category: str
+    sentiment: str
+    priority: str
+    department: str
+    risk_score: int = Field(ge=0, le=100)
+    risk_level: str
+    recommendation: str
+
+
+class CaseStatusRequest(BaseModel):
+    case_id: str
+    status: str
+    note: str = ""
+
+
+CASES_PATH = ROOT / "data" / "cases.jsonl"
+VALID_CASE_STATUSES = {"New", "Under Review", "Resolved", "Closed"}
+
+
+def load_cases() -> list[dict[str, Any]]:
+    if not CASES_PATH.exists():
+        return []
+    cases: list[dict[str, Any]] = []
+    with CASES_PATH.open("r", encoding="utf-8") as file:
+        for line in file:
+            if line.strip():
+                cases.append(json.loads(line))
+    return cases
+
+
+def save_cases(cases: list[dict[str, Any]]) -> None:
+    CASES_PATH.parent.mkdir(exist_ok=True)
+    with CASES_PATH.open("w", encoding="utf-8") as file:
+        for case in cases:
+            file.write(json.dumps(case) + "\n")
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
 @lru_cache(maxsize=1)
@@ -127,6 +171,52 @@ def feedback(request: FeedbackRequest) -> dict[str, str]:
     with feedback_path.open("a", encoding="utf-8") as file:
         file.write(json.dumps(request.model_dump()) + "\n")
     return {"status": "recorded"}
+
+
+@app.post("/api/cases")
+def create_case(request: CaseCreateRequest) -> dict[str, Any]:
+    cases = load_cases()
+    next_number = max([int(case["case_id"].replace("CI-", "")) for case in cases if str(case.get("case_id", "")).startswith("CI-") and str(case["case_id"]).replace("CI-", "").isdigit()] or [1000]) + 1
+    timestamp = utc_now()
+    case = {
+        "case_id": f"CI-{next_number}",
+        "status": "New",
+        "created_at": timestamp,
+        "updated_at": timestamp,
+        "history": [{"status": "New", "note": "Case created from analyzer", "at": timestamp}],
+        **request.model_dump(),
+    }
+    with CASES_PATH.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(case) + "\n")
+    return case
+
+
+@app.get("/api/cases")
+def list_cases(status: str | None = None, search: str | None = None) -> dict[str, Any]:
+    cases = load_cases()
+    if status:
+        cases = [case for case in cases if case.get("status") == status]
+    if search:
+        needle = search.lower()
+        cases = [case for case in cases if needle in json.dumps(case).lower()]
+    cases.reverse()
+    return {"total": len(cases), "cases": cases}
+
+
+@app.patch("/api/cases/status")
+def update_case_status(request: CaseStatusRequest) -> dict[str, Any]:
+    if request.status not in VALID_CASE_STATUSES:
+        raise HTTPException(status_code=400, detail="Invalid case status.")
+    cases = load_cases()
+    timestamp = utc_now()
+    for case in cases:
+        if case.get("case_id") == request.case_id:
+            case["status"] = request.status
+            case["updated_at"] = timestamp
+            case.setdefault("history", []).append({"status": request.status, "note": request.note.strip(), "at": timestamp})
+            save_cases(cases)
+            return case
+    raise HTTPException(status_code=404, detail="Case not found.")
 
 
 @app.get("/api/dashboard")

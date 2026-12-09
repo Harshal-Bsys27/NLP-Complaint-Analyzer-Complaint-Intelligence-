@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ClipboardCheck, Copy, FileText, Gauge, LoaderCircle, Maximize2, MessageSquareText, Minimize2, Moon, Network, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles, Sun, Target, ThumbsDown, ThumbsUp, TrendingUp, TriangleAlert } from 'lucide-react';
+import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ClipboardCheck, ClipboardList, Copy, FileText, Gauge, LoaderCircle, Maximize2, MessageSquareText, Minimize2, Moon, Network, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles, Sun, Target, ThumbsDown, ThumbsUp, TrendingUp, TriangleAlert } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import './styles.css';
 import './themes.css';
@@ -27,6 +27,7 @@ function App() {
   const [health, setHealth] = useState(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [cases, setCases] = useState([]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -39,6 +40,7 @@ function App() {
 
   useEffect(() => {
     if (page === 'analytics') fetch(`${API}/api/dashboard`).then((response) => response.json()).then(setDashboard).catch(() => setDashboard(null));
+    if (page === 'tracker') fetch(`${API}/api/cases`).then((response) => response.json()).then((payload) => setCases(payload.cases || [])).catch(() => setCases([]));
   }, [page]);
 
   useEffect(() => {
@@ -78,20 +80,21 @@ function App() {
       <div className="side-label">Workspace</div>
       <button className={page === 'analyzer' ? 'nav-item active' : 'nav-item'} onClick={() => setPage('analyzer')}><MessageSquareText size={17}/> Analyzer <span>01</span></button>
       <button className={page === 'analytics' ? 'nav-item active' : 'nav-item'} onClick={() => setPage('analytics')}><BarChart3 size={17}/> Analytics <span>02</span></button>
+      <button className={page === 'tracker' ? 'nav-item active' : 'nav-item'} onClick={() => setPage('tracker')}><ClipboardList size={17}/> Case tracker <span>03</span></button>
       <div className="side-footer"><div className="side-label">System</div><div className="system-state"><span className={health?.status === 'ok' ? 'pulse online' : 'pulse'}></span>{health?.model_ready ? 'Model online' : 'Model unavailable'}</div><p>Classical NLP triage powered by TF-IDF and Linear SVM.</p></div>
     </aside>
     <main className="main-content">
       <header className="topbar">
         <button className="sidebar-toggle" onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!sidebarCollapsed} title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>{sidebarCollapsed ? <PanelLeftOpen size={18}/> : <PanelLeftClose size={18}/>}</button>
-        <div className="topbar-brand"><div className="topbar-mark">CI</div><div><div className="topbar-product">Complaint <em>Intelligence</em></div><div className="topbar-subtitle">NLP resolution workspace <span>/</span> {page === 'analyzer' ? 'Analyzer' : 'Analytics'}</div></div></div>
-        <nav className="top-nav-links"><button className={page === 'analyzer' ? 'selected' : ''} onClick={() => setPage('analyzer')}><MessageSquareText size={14}/> Analyze</button><button className={page === 'analytics' ? 'selected' : ''} onClick={() => setPage('analytics')}><BarChart3 size={14}/> Review analytics</button></nav>
+        <div className="topbar-brand"><div className="topbar-mark">CI</div><div><div className="topbar-product">Complaint <em>Intelligence</em></div><div className="topbar-subtitle">NLP resolution workspace <span>/</span> {page === 'analyzer' ? 'Analyzer' : page === 'analytics' ? 'Analytics' : 'Case tracker'}</div></div></div>
+        <nav className="top-nav-links"><button className={page === 'analyzer' ? 'selected' : ''} onClick={() => setPage('analyzer')}><MessageSquareText size={14}/> Analyze</button><button className={page === 'analytics' ? 'selected' : ''} onClick={() => setPage('analytics')}><BarChart3 size={14}/> Analytics</button><button className={page === 'tracker' ? 'selected' : ''} onClick={() => setPage('tracker')}><ClipboardList size={14}/> Cases</button></nav>
         <div className="top-actions">
           <div className="top-meta"><span className="status-pill"><span className="live-dot"></span> System online</span><span className="avatar">CI</span></div>
           <button className="theme-toggle" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'light'} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
           <button className="fullscreen-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'} title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>{isFullscreen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{isFullscreen ? 'Exit' : 'Fullscreen'}</span></button>
         </div>
       </header>
-      {page === 'analyzer' ? <Analyzer text={text} setText={setText} sample={sample} selectSample={selectSample} result={result} history={history} busy={busy} error={error} analyze={analyze}/> : <Analytics dashboard={dashboard}/>} 
+      {page === 'analyzer' ? <Analyzer text={text} setText={setText} sample={sample} selectSample={selectSample} result={result} history={history} busy={busy} error={error} analyze={analyze}/> : page === 'analytics' ? <Analytics dashboard={dashboard}/> : <CaseTracker cases={cases} refreshCases={() => fetch(`${API}/api/cases`).then((response) => response.json()).then((payload) => setCases(payload.cases || []))}/>} 
     </main>
   </div>;
 }
@@ -108,6 +111,7 @@ function Analyzer({ text, setText, sample, selectSample, result, history, busy, 
 function Result({ result, complaintText }) {
   const [feedbackState, setFeedbackState] = useState('');
   const [copyState, setCopyState] = useState('');
+  const [caseState, setCaseState] = useState('');
   const [correctedCategory, setCorrectedCategory] = useState('');
   const [correctedPriority, setCorrectedPriority] = useState('');
   const sendFeedback = async (helpful) => {
@@ -130,6 +134,30 @@ function Result({ result, complaintText }) {
       setFeedbackState('Unavailable');
     }
   };
+  const createCase = async () => {
+    setCaseState('Creating');
+    try {
+      const response = await fetch(`${API}/api/cases`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          complaint_text: complaintText,
+          category: result.category,
+          sentiment: result.sentiment?.label || 'NEUTRAL',
+          priority: result.priority,
+          department: result.department,
+          risk_score: result.risk?.score ?? 0,
+          risk_level: result.risk?.level || 'UNKNOWN',
+          recommendation: result.recommendation?.action || '',
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.detail || 'Could not create case.');
+      setCaseState(`Created ${payload.case_id}`);
+    } catch (error) {
+      setCaseState(error.message);
+    }
+  };
   const copyResult = async () => {
     const summary = JSON.stringify({ complaint_text: complaintText, ...result }, null, 2);
     try {
@@ -140,8 +168,20 @@ function Result({ result, complaintText }) {
       setCopyState('Unavailable');
     }
   };
-  return <section className="result-section"><div className="result-heading"><div><div className="overline">Signal report / fresh analysis</div><h2>Recommended resolution path</h2></div><span className="status-chip"><CheckCircle2 size={15}/> {result.model_status === 'trained_model' ? 'Trained model' : 'Model unavailable'}</span></div><div className="result-grid"><ResultCard icon={<FileText/>} label="Category" value={result.category}/><ResultCard icon={<Activity/>} label="Sentiment" value={result.sentiment.label} accent="aqua"/><ResultCard icon={<TriangleAlert/>} label="Priority" value={result.priority} accent="coral"/><ResultCard icon={<Network/>} label="Department" value={result.department}/></div><div className="detail-grid"><div className="detail-panel"><div className="panel-heading"><strong>Interpretation</strong><span className="mono">NLP SIGNALS</span></div><div className="detail-line"><span>Confidence</span><b>{result.confidence ? `${(result.confidence * 100).toFixed(2)}%` : 'Unavailable'}</b></div><div className="confidence"><span style={{ width: `${Math.min(result.confidence * 100, 100)}%` }}></span></div><div className="detail-line"><span>Important terms</span><b>{result.keywords.join(', ') || 'None detected'}</b></div><div className="detail-line"><span>Priority indicators</span><b>{result.priority_terms.join(', ') || 'None detected'}</b></div><div className="detail-line"><span>Category evidence</span><b>{result.category_terms?.join(', ') || 'Unavailable'}</b></div></div><div className="detail-panel"><div className="panel-heading"><strong>Recommended action</strong><span className="mono">NEXT STEP</span></div><p className="processed">{result.recommendation?.action || 'Review the complaint and route it to the recommended department.'}</p><div className="risk-row"><span>Risk score</span><b>{result.risk?.score ?? '--'} / 100 · {result.risk?.level || 'UNKNOWN'}</b></div></div></div><div className="feedback-panel"><div><strong>Was this analysis useful?</strong><span>Help improve future complaint triage.</span></div><div className="feedback-corrections"><select value={correctedCategory} onChange={(event) => setCorrectedCategory(event.target.value)} aria-label="Corrected complaint category"><option value="">Keep predicted category</option><option value="Credit Reporting Or Other Personal Consumer Reports">Credit reporting</option><option value="Debt collection">Debt collection</option><option value="Mortgage">Mortgage</option></select><select value={correctedPriority} onChange={(event) => setCorrectedPriority(event.target.value)} aria-label="Corrected priority"><option value="">Keep predicted priority</option><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option></select></div><div className="feedback-actions"><button onClick={() => sendFeedback(true)} disabled={feedbackState === 'Saving'}><ThumbsUp size={14}/> Correct</button><button onClick={() => sendFeedback(false)} disabled={feedbackState === 'Saving'}><ThumbsDown size={14}/> Needs review</button><button onClick={copyResult}><Copy size={14}/> Copy</button><span className="muted">{copyState || feedbackState}</span></div></div></section>;
+  return <section className="result-section"><div className="result-heading"><div><div className="overline">Signal report / fresh analysis</div><h2>Recommended resolution path</h2></div><span className="status-chip"><CheckCircle2 size={15}/> {result.model_status === 'trained_model' ? 'Trained model' : 'Model unavailable'}</span></div><div className="result-grid"><ResultCard icon={<FileText/>} label="Category" value={result.category}/><ResultCard icon={<Activity/>} label="Sentiment" value={result.sentiment.label} accent="aqua"/><ResultCard icon={<TriangleAlert/>} label="Priority" value={result.priority} accent="coral"/><ResultCard icon={<Network/>} label="Department" value={result.department}/></div><div className="detail-grid"><div className="detail-panel"><div className="panel-heading"><strong>Interpretation</strong><span className="mono">NLP SIGNALS</span></div><div className="detail-line"><span>Confidence</span><b>{result.confidence ? `${(result.confidence * 100).toFixed(2)}%` : 'Unavailable'}</b></div><div className="confidence"><span style={{ width: `${Math.min(result.confidence * 100, 100)}%` }}></span></div><div className="detail-line"><span>Important terms</span><b>{result.keywords.join(', ') || 'None detected'}</b></div><div className="detail-line"><span>Priority indicators</span><b>{result.priority_terms.join(', ') || 'None detected'}</b></div><div className="detail-line"><span>Category evidence</span><b>{result.category_terms?.join(', ') || 'Unavailable'}</b></div></div><div className="detail-panel"><div className="panel-heading"><strong>Recommended action</strong><span className="mono">NEXT STEP</span></div><p className="processed">{result.recommendation?.action || 'Review the complaint and route it to the recommended department.'}</p><div className="risk-row"><span>Risk score</span><b>{result.risk?.score ?? '--'} / 100 · {result.risk?.level || 'UNKNOWN'}</b></div></div></div><div className="feedback-panel"><div><strong>Was this analysis useful?</strong><span>Help improve future complaint triage.</span></div><div className="feedback-corrections"><select value={correctedCategory} onChange={(event) => setCorrectedCategory(event.target.value)} aria-label="Corrected complaint category"><option value="">Keep predicted category</option><option value="Credit Reporting Or Other Personal Consumer Reports">Credit reporting</option><option value="Debt collection">Debt collection</option><option value="Mortgage">Mortgage</option></select><select value={correctedPriority} onChange={(event) => setCorrectedPriority(event.target.value)} aria-label="Corrected priority"><option value="">Keep predicted priority</option><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option></select></div><div className="feedback-actions"><button onClick={() => sendFeedback(true)} disabled={feedbackState === 'Saving'}><ThumbsUp size={14}/> Correct</button><button onClick={() => sendFeedback(false)} disabled={feedbackState === 'Saving'}><ThumbsDown size={14}/> Needs review</button><button onClick={createCase} disabled={caseState === 'Creating'}><ClipboardList size={14}/> Create case</button><button onClick={copyResult}><Copy size={14}/> Copy</button><span className="muted">{caseState || copyState || feedbackState}</span></div></div></section>;
 }
+function CaseTracker({ cases, refreshCases }) {
+  const [statusFilter, setStatusFilter] = useState('');
+  const [search, setSearch] = useState('');
+  const visibleCases = cases.filter((item) => (!statusFilter || item.status === statusFilter) && (!search || JSON.stringify(item).toLowerCase().includes(search.toLowerCase())));
+  const updateStatus = async (caseId, status) => {
+    await fetch(`${API}/api/cases/status`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ case_id: caseId, status, note: `Status changed to ${status}` }) });
+    refreshCases();
+  };
+  const formatDate = (value) => value ? new Date(value).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '--';
+  return <section className="content-wrap"><div className="section-intro"><div className="overline">Case operations / 03</div><h1>Track complaints through resolution.</h1><p>Review cases created from complaint analysis, update status, and keep a local resolution history.</p></div><div className="tracker-toolbar"><div className="filter-title"><ClipboardList size={16}/><span>Case workspace</span></div><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filter cases by status"><option value="">All statuses</option><option>New</option><option>Under Review</option><option>Resolved</option><option>Closed</option></select><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search case ID or complaint" aria-label="Search tracked cases"/><button className="refresh-button" onClick={refreshCases}>Refresh</button></div><div className="tracker-summary"><Stat icon={<ClipboardList/>} label="Total cases" value={cases.length.toString()}/><Stat icon={<TriangleAlert/>} label="High priority" value={cases.filter((item) => item.priority === 'HIGH').length.toString()}/><Stat icon={<CheckCircle2/>} label="Resolved" value={cases.filter((item) => item.status === 'Resolved' || item.status === 'Closed').length.toString()}/></div><div className="case-list"><div className="panel-heading tracker-heading"><strong>{visibleCases.length} tracked cases</strong><span className="mono">LOCAL WORKSPACE</span></div>{visibleCases.length === 0 ? <div className="empty-state">No cases match the current filters. Create a case from an analysis result.</div> : visibleCases.map((item) => <article className="case-card" key={item.case_id}><div className="case-card-header"><div><span className="case-id">{item.case_id}</span><strong>{item.category}</strong></div><span className={`case-status status-${item.status.toLowerCase().replace(' ', '-')}`}>{item.status}</span></div><p className="case-copy">{item.complaint_text}</p><div className="case-meta"><span><b>Sentiment</b>{item.sentiment}</span><span><b>Priority</b>{item.priority}</span><span><b>Department</b>{item.department}</span><span><b>Risk</b>{item.risk_score}/100 · {item.risk_level}</span></div><div className="case-actions"><select value={item.status} onChange={(event) => updateStatus(item.case_id, event.target.value)} aria-label={`Update status for ${item.case_id}`}><option>New</option><option>Under Review</option><option>Resolved</option><option>Closed</option></select><span className="muted">Updated {formatDate(item.updated_at)}</span></div></article>)}</div></section>;
+}
+
 function ResultCard({ icon, label, value, accent = '' }) { return <div className={`result-card ${accent}`}><span className="card-icon">{React.cloneElement(icon, { size: 17 })}</span><span className="card-label">{label}</span><strong>{value}</strong></div>; }
 
 function Analytics({ dashboard }) {
