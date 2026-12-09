@@ -121,7 +121,7 @@ The application expects the category model and vectorizer in `models/` to provid
 
 For training workflows, see the commands and dataset requirements in [README.md](README.md) and [MASTER_PROJECT_GUIDE.md](docs/MASTER_PROJECT_GUIDE.md). Do not retrain simply to start the app when valid saved artifacts are already available.
 
-The dashboard reads the local complaint dataset at `data/complaints.csv`. Without it, analytics may be empty, but the app can still start.
+The dashboard reads the local complaint dataset at `data/complaints.csv`. Without it, analytics may be empty, but the app can still start. Created complaint cases are stored in `data/cases.jsonl`, and status history is appended to the same case record.
 
 ## Quick Verification
 
