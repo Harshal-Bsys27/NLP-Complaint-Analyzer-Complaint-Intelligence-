@@ -25,6 +25,7 @@ Thumbs.db
 
 # Local human-review feedback
 data/feedback.jsonl
+data/cases.jsonl
 
 
 docs/EXP10_COMPLAINT_INTELLIGENCE_UPDATED.pptx
